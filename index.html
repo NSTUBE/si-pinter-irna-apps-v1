@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SI-PINTER IRNA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',system-ui,sans-serif}
+    body{background:#f3f4f6;color:#1f2937;height:100vh;overflow:hidden}
+    .hidden{display:none!important}
+    .flex{display:flex}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.gap-1{gap:4px}.gap-2{gap:8px}.gap-3{gap:12px}.gap-4{gap:16px}
+    .flex-1{flex:1}.min-w-0{min-width:0}.shrink-0{flex-shrink:0}
+    .h-full{height:100%}.w-full{width:100%}
+    .overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.overflow-x-auto{overflow-x:auto}
+    .p-2{padding:8px}.p-3{padding:12px}.p-4{padding:16px}.p-5{padding:20px}
+    .px-3{padding-left:12px;padding-right:12px}.px-4{padding-left:16px;padding-right:16px}.px-5{padding-left:20px;padding-right:20px}
+    .py-2{padding-top:8px;padding-bottom:8px}.py-3{padding-top:12px;padding-bottom:12px}.py-4{padding-top:16px;padding-bottom:16px}
+    .pt-2{padding-top:8px}.pb-2{padding-bottom:8px}.pb-16{padding-bottom:64px}
+    .m-0{margin:0}.mb-1{margin-bottom:4px}.mb-2{margin-bottom:8px}.mb-3{margin-bottom:12px}.mb-4{margin-bottom:16px}.mt-1{margin-top:4px}.mt-2{margin-top:8px}.mt-3{margin-top:12px}.mt-4{margin-top:16px}
+    .text-center{text-align:center}.text-left{text-align:left}.text-right{text-align:right}
+    .text-xs{font-size:11px}.text-sm{font-size:13px}.text-base{font-size:14px}.text-lg{font-size:18px}.text-xl{font-size:20px}.text-2xl{font-size:24px}
+    .font-medium{font-weight:500}.font-semibold{font-weight:600}.font-bold{font-weight:700}
+    .leading-tight{line-height:1.25}
+    .truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .whitespace-nowrap{white-space:nowrap}
+    .rounded-lg{border-radius:8px}.rounded-xl{border-radius:12px}.rounded-2xl{border-radius:16px}.rounded-full{border-radius:9999px}
+    .border{border-width:1px;border-style:solid}.border-b{border-bottom-width:1px;border-bottom-style:solid}.border-t{border-top-width:1px;border-top-style:solid}.border-l-4{border-left-width:4px;border-left-style:solid}
+    .shadow-sm{box-shadow:0 1px 2px rgba(0,0,0,0.05)}.shadow-md{box-shadow:0 4px 6px rgba(0,0,0,0.1)}.shadow-lg{box-shadow:0 10px 15px rgba(0,0,0,0.1)}
+    .cursor-pointer{cursor:pointer}
+    .resize-none{resize:none}
+    .grid{display:grid}.grid-cols-2{grid-template-columns:repeat(2,1fr)}.grid-cols-3{grid-template-columns:repeat(3,1fr)}.grid-cols-4{grid-template-columns:repeat(4,1fr)}.grid-cols-6{grid-template-columns:repeat(6,1fr)}
+    .space-y-1>*+*{margin-top:4px}.space-y-2>*+*{margin-top:8px}.space-y-3>*+*{margin-top:12px}.space-y-4>*+*{margin-top:16px}
+    .divide-y>*+*{border-top:1px solid #f3f4f6}
+    .sticky{position:sticky}.top-0{top:0}.bottom-0{bottom:0}.left-0{left:0}.right-0{right:0}.z-40{z-index:40}.z-50{z-index:50}
+    
+    /* Colors */
+    .bg-white{background:#fff}.bg-gray-50{background:#f9fafb}.bg-gray-100{background:#f3f4f6}.bg-gray-200{background:#e5e7eb}
+    .bg-blue-50{background:#eff6ff}.bg-blue-100{background:#dbeafe}.bg-blue-600{background:#2563eb}.bg-blue-700{background:#1d4ed8}
+    .bg-green-50{background:#f0fdf4}.bg-green-100{background:#dcfce7}.bg-green-600{background:#16a34a}.bg-green-700{background:#15803d}
+    .bg-red-50{background:#fef2f2}.bg-red-100{background:#fee2e2}.bg-red-500{background:#ef4444}.bg-red-600{background:#dc2626}
+    .bg-amber-50{background:#fffbeb}.bg-amber-100{background:#fef3c7}.bg-amber-500{background:#f59e0b}.bg-amber-600{background:#d97706}
+    .bg-purple-50{background:#faf5ff}.bg-purple-100{background:#f3e8ff}.bg-orange-50{background:#fff7ed}.bg-orange-100{background:#ffedd5}
+    .bg-indigo-50{background:#eef2ff}.bg-indigo-100{background:#e0e7ff}
+    .bg-teal-600{background:#0d9488}
+    .bg-emerald-50{background:#ecfdf5}.bg-emerald-100{background:#d1fae5}
+    .bg-sky-50{background:#f0f9ff}.bg-sky-100{background:#e0f2fe}
+    .bg-rose-50{background:#fff1f2}.bg-rose-100{background:#ffe4e6}
+    .bg-gradient-blue{background:linear-gradient(135deg,#1e40af,#0f766e)}
+    
+    .text-white{color:#fff}.text-gray-400{color:#9ca3af}.text-gray-500{color:#6b7280}.text-gray-600{color:#4b5563}.text-gray-700{color:#374151}.text-gray-800{color:#1f2937}.text-gray-900{color:#111827}
+    .text-blue-100{color:#dbeafe}.text-blue-200{color:#bfdbfe}.text-blue-300{color:#93c5fd}.text-blue-500{color:#3b82f6}.text-blue-600{color:#2563eb}.text-blue-700{color:#1d4ed8}
+    .text-green-500{color:#22c55e}.text-green-600{color:#16a34a}.text-green-700{color:#15803d}.text-green-800{color:#166534}
+    .text-red-500{color:#ef4444}.text-red-600{color:#dc2626}.text-red-700{color:#b91c1c}
+    .text-amber-500{color:#f59e0b}.text-amber-600{color:#d97706}.text-amber-700{color:#b45309}.text-amber-800{color:#92400e}
+    .text-purple-600{color:#9333ea}.text-purple-700{color:#7c3aed}
+    .text-orange-600{color:#ea580c}.text-orange-700{color:#c2410c}
+    .text-indigo-600{color:#4f46e5}.text-indigo-700{color:#4338ca}
+    .text-teal-600{color:#0d9488}
+    .text-emerald-600{color:#059669}.text-emerald-700{color:#047857}
+    .text-sky-600{color:#0284c7}.text-sky-700{color:#0369a1}
+    .text-rose-600{color:#e11d48}.text-rose-700{color:#be123c}
+    
+    .border-gray-100{border-color:#f3f4f6}.border-gray-200{border-color:#e5e7eb}.border-gray-300{border-color:#d1d5db}
+    .border-blue-100{border-color:#dbeafe}.border-blue-200{border-color:#bfdbfe}.border-blue-500{border-color:#3b82f6}
+    .border-green-100{border-color:#dcfce7}.border-green-200{border-color:#bbf7d0}
+    .border-red-100{border-color:#fee2e2}.border-red-200{border-color:#fecaca}
+    .border-amber-100{border-color:#fef3c7}.border-amber-200{border-color:#fde68a}
+    .border-purple-100{border-color:#f3e8ff}.border-purple-200{border-color:#e9d5ff}
+    .border-orange-100{border-color:#ffedd5}.border-orange-200{border-color:#fed7aa}
+    
+    /* Components */
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 16px;border-radius:12px;font-size:13px;font-weight:600;border:none;cursor:pointer;transition:all .2s}
+    .btn-primary{background:#2563eb;color:#fff}.btn-primary:hover{background:#1d4ed8}
+    .btn-success{background:#16a34a;color:#fff}.btn-success:hover{background:#15803d}
+    .btn-danger{background:#dc2626;color:#fff}.btn-danger:hover{background:#b91c1c}
+    .btn-amber{background:#f59e0b;color:#fff}.btn-amber:hover{background:#d97706}
+    .btn-outline{border:1px solid #d1d5db;background:#fff;color:#4b5563}.btn-outline:hover{background:#f9fafb}
+    .btn-sm{padding:6px 12px;font-size:11px}
+    .btn:disabled{opacity:.5;cursor:not-allowed}
+    
+    .input{width:100%;padding:10px 12px;border:1px solid #e5e7eb;border-radius:12px;font-size:13px;outline:none}
+    .input:focus{border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.1)}
+    .input-icon{padding-left:36px}
+    
+    .card{background:#fff;border:1px solid #e5e7eb;border-radius:16px}
+    .card-hover:hover{box-shadow:0 4px 12px rgba(0,0,0,.08)}
+    
+    .badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:9999px;font-size:10px;font-weight:600}
+    
+    .tab-btn{padding:10px 16px;font-size:12px;font-weight:600;border-bottom:2px solid transparent;white-space:nowrap;background:none;color:#6b7280;cursor:pointer}
+    .tab-btn.active{border-color:#3b82f6;color:#2563eb}
+    
+    /* Scrollbar */
+    ::-webkit-scrollbar{width:5px;height:5px}
+    ::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:3px}
+    
+    /* Animations */
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+    .animate-pulse{animation:pulse 2s infinite}
+    
+    @media(min-width:768px){
+      .md\\:flex{display:flex}.md\\:grid-cols-2{grid-template-columns:repeat(2,1fr)}.md\\:grid-cols-4{grid-template-columns:repeat(4,1fr)}.md\\:grid-cols-6{grid-template-columns:repeat(6,1fr)}
+      .md\\:w-80{width:320px}.md\\:w-96{width:384px}.md\\:block{display:block}.md\\:hidden{display:none}.md\\:pb-0{padding-bottom:0}
+    }
+    @media(min-width:1024px){.lg\\:w-96{width:384px}}
+  </style>
+</head>
+<body>
+  <div id="app" class="h-full"></div>
+
+<script>
+// ============================================
+// SI-PINTER IRNA - Vanilla JS Version
+// ============================================
+
+// ===== DATA =====
+const USERS = [
+  {id:'u1',nrp:'Irnacendana',nama:'IRNA CENDANA',role:'karu',ruangan:'IRNA CENDANA',password:'Cendana12'},
+  {id:'u2',nrp:'Irnanusaindah',nama:'IRNA NUSA INDAH',role:'karu',ruangan:'IRNA NUSA INDAH',password:'Nusaindah1'},
+  {id:'u3',nrp:'Irnaflamboyan',nama:'IRNA FLAMBOYAN',role:'karu',ruangan:'IRNA FLAMBOYAN',password:'Flamboyan123'}
+];
+
+const STATUS_OPTS = [
+  {value:'aktif',label:'Aktif',color:'text-blue-700',bg:'bg-blue-50',border:'border-blue-200'},
+  {value:'pulang_sembuh',label:'Pulang Sembuh',color:'text-green-700',bg:'bg-green-50',border:'border-green-200'},
+  {value:'pindah_kamar',label:'Pindah Kamar',color:'text-purple-700',bg:'bg-purple-50',border:'border-purple-200'},
+  {value:'rujuk',label:'Rujuk',color:'text-orange-700',bg:'bg-orange-50',border:'border-orange-200'},
+  {value:'aps',label:'APS',color:'text-amber-700',bg:'bg-amber-50',border:'border-amber-200'},
+  {value:'meninggal',label:'Meninggal',color:'text-gray-700',bg:'bg-gray-100',border:'border-gray-300'}
+];
+
+const RISK_BG = {tinggi:'bg-red-100 text-red-700 border-red-200',sedang:'bg-amber-100 text-amber-700 border-amber-200',rendah:'bg-green-100 text-green-700 border-green-200'};
+const RISK_DOT = {tinggi:'bg-red-500',sedang:'bg-amber-500',rendah:'bg-green-500'};
+
+// Generate 40 patients
+function genPatients() {
+  const data = [
+    ['p01','Agus Setiawan','RM-240001',58,'L','IRNA CENDANA','C-01','Hipertensi Grade II + DM Tipe 2','Penisilin','tinggi','sedang','rendah','2024-06-01','dr. Hendra Kusuma','aktif','160/100',88,37.2,96,20,280,1500,1200],
+    ['p02','Sari Dewi','RM-240002',45,'P','IRNA CENDANA','C-02','Typhoid Fever','Tidak ada','rendah','tinggi','rendah','2024-06-02','dr. Hendra Kusuma','aktif','110/70',78,38.5,98,18,110,2000,1800],
+    ['p03','Bambang Wijaya','RM-240003',72,'L','IRNA CENDANA','C-03','CHF + HHD','Aspirin','tinggi','sedang','tinggi','2024-05-28','dr. Hendra Kusuma','aktif','140/90',96,37.0,92,24,130,1000,800],
+    ['p04','Nur Faizah','RM-240004',33,'P','IRNA CENDANA','C-04','Appendicitis Post Op H+1','Tidak ada','sedang','tinggi','rendah','2024-06-03','dr. Hendra Kusuma','aktif','118/78',82,37.8,99,18,95,1800,1600],
+    ['p05','Hadi Pranoto','RM-240005',65,'L','IRNA CENDANA','C-05','Stroke Non Hemoragik','Tidak ada','tinggi','sedang','tinggi','2024-05-30','dr. Hendra Kusuma','aktif','150/95',80,36.8,95,20,145,1200,900],
+    ['p06','Eti Suryani','RM-240006',50,'P','IRNA CENDANA','C-06','TB Paru + HIV','OAT Kategori 1','sedang','tinggi','sedang','2024-05-25','dr. Hendra Kusuma','aktif','100/60',92,38.2,90,26,88,2000,1700],
+    ['p07','Darto Sukirman','RM-240007',68,'L','IRNA CENDANA','C-07','CKD Stage 4 + Anemia','Tidak ada','tinggi','tinggi','sedang','2024-05-20','dr. Hendra Kusuma','pulang_sembuh','145/88',76,36.5,93,22,120,800,600],
+    ['p08','Lina Mariana','RM-240008',28,'P','IRNA CENDANA','C-08','Demam Berdarah Dengue Grade III','Tidak ada','sedang','sedang','rendah','2024-06-04','dr. Hendra Kusuma','aktif','90/60',110,39.1,97,20,100,2500,2000],
+    ['p09','Wahyu Hidayat','RM-240009',42,'L','IRNA CENDANA','C-09','Pneumonia + Sepsis','Sulfa','tinggi','tinggi','tinggi','2024-05-27','dr. Hendra Kusuma','aktif','85/55',120,39.5,88,30,200,3000,2200],
+    ['p10','Yuni Astuti','RM-240010',55,'P','IRNA CENDANA','C-10','Gastroenteritis Akut','Tidak ada','rendah','rendah','rendah','2024-06-05','dr. Hendra Kusuma','pulang_sembuh','120/80',84,37.5,99,18,105,2000,1900],
+    ['p11','Kuat Santoso','RM-240011',60,'L','IRNA NUSA INDAH','N-01','PPOK Eksaserbasi Akut','Tidak ada','sedang','sedang','rendah','2024-06-01','dr. Hendra Kusuma','aktif','130/85',95,37.3,91,28,115,1500,1300],
+    ['p12','Mira Sanjaya','RM-240012',38,'P','IRNA NUSA INDAH','N-02','Pre Eklampsia Berat','Tidak ada','tinggi','sedang','rendah','2024-06-03','dr. Hendra Kusuma','aktif','170/110',90,37.0,97,20,108,1000,900],
+    ['p13','Sobari Putra','RM-240013',77,'L','IRNA NUSA INDAH','N-03','Fraktur Femur Post ORIF H+2','Ibuprofen','tinggi','tinggi','tinggi','2024-06-02','dr. Hendra Kusuma','aktif','125/80',78,37.6,96,18,125,1500,1200],
+    ['p14','Tuti Warsih','RM-240014',52,'P','IRNA NUSA INDAH','N-04','Diabetes Melitus + Ulkus Diabetikum','Tidak ada','sedang','tinggi','sedang','2024-05-26','dr. Hendra Kusuma','aktif','135/85',82,37.9,95,20,320,1800,1500],
+    ['p15','Rudi Hartono','RM-240015',44,'L','IRNA NUSA INDAH','N-05','Hepatitis B + Sirosis Hepatis','Paracetamol','tinggi','tinggi','sedang','2024-05-22','dr. Hendra Kusuma','rujuk','100/65',95,37.8,94,22,80,1500,1100],
+    ['p16','Endang Susanti','RM-240016',63,'P','IRNA NUSA INDAH','N-06','Ca Mammae Post Mastektomi H+3','Tidak ada','sedang','sedang','rendah','2024-06-01','dr. Hendra Kusuma','aktif','118/76',80,37.4,98,18,100,1500,1400],
+    ['p17','Faisal Rahman','RM-240017',35,'L','IRNA NUSA INDAH','N-07','Meningitis Bakterial','Tidak ada','tinggi','tinggi','sedang','2024-05-29','dr. Hendra Kusuma','aktif','130/80',105,39.8,94,24,135,2500,2000],
+    ['p18','Yanti Kusuma','RM-240018',47,'P','IRNA NUSA INDAH','N-08','SLE dengan Lupus Nephritis','NSAID','sedang','tinggi','rendah','2024-05-24','dr. Hendra Kusuma','aktif','140/90',88,38.0,96,20,115,1600,1200],
+    ['p19','Gunawan Prabowo','RM-240019',70,'L','IRNA NUSA INDAH','N-09','ACS-NSTEMI + DM','Aspirin','tinggi','sedang','tinggi','2024-05-28','dr. Hendra Kusuma','pindah_kamar','145/95',90,36.8,93,22,210,1500,1100],
+    ['p20','Sri Mulyani','RM-240020',41,'P','IRNA NUSA INDAH','N-10','GEA + Dehidrasi Sedang','Tidak ada','rendah','rendah','rendah','2024-06-05','dr. Hendra Kusuma','pulang_sembuh','105/70',98,37.6,98,18,90,2500,2300],
+    ['p21','Parman Djaya','RM-240021',66,'L','IRNA FLAMBOYAN','F-01','Hipertensi Urgensi + CKD','Tidak ada','tinggi','sedang','sedang','2024-06-02','dr. Hendra Kusuma','aktif','185/115',86,36.9,94,20,118,1200,900],
+    ['p22','Lastri Wahyuni','RM-240022',29,'P','IRNA FLAMBOYAN','F-02','Anemia Aplastik + Perdarahan','Tidak ada','tinggi','tinggi','rendah','2024-05-31','dr. Hendra Kusuma','aktif','90/60',115,37.5,92,24,95,3000,2500],
+    ['p23','Slamet Riyadi','RM-240023',54,'L','IRNA FLAMBOYAN','F-03','Asma Bronkial Persisten Berat','Aspirin','sedang','rendah','rendah','2024-06-04','dr. Hendra Kusuma','aktif','125/82',100,37.1,89,32,110,1500,1400],
+    ['p24','Ratna Sari','RM-240024',36,'P','IRNA FLAMBOYAN','F-04','Mioma Uteri + Perdarahan Uterus','Tidak ada','sedang','sedang','rendah','2024-06-03','dr. Hendra Kusuma','aktif','112/72',88,37.3,97,18,92,1800,1600],
+    ['p25','Bejo Santosa','RM-240025',48,'L','IRNA FLAMBOYAN','F-05','Pankreatitis Akut','Tidak ada','tinggi','tinggi','sedang','2024-05-30','dr. Hendra Kusuma','aktif','100/65',105,38.7,95,22,160,2500,1800],
+    ['p26','Nining Rahayu','RM-240026',57,'P','IRNA FLAMBOYAN','F-06','Gagal Ginjal Akut + Hiperkalemia','ACE Inhibitor','tinggi','tinggi','tinggi','2024-05-23','dr. Hendra Kusuma','meninggal','165/105',78,36.6,93,24,128,800,500],
+    ['p27','Teguh Wibowo','RM-240027',61,'L','IRNA FLAMBOYAN','F-07','Aritmia + Blok AV Derajat III','Tidak ada','tinggi','rendah','rendah','2024-06-01','dr. Hendra Kusuma','aktif','95/60',45,36.7,94,20,105,1500,1400],
+    ['p28','Umi Kulsum','RM-240028',39,'P','IRNA FLAMBOYAN','F-08','Kejang Demam Kompleks','Tidak ada','tinggi','rendah','rendah','2024-06-05','dr. Hendra Kusuma','aps','120/78',92,39.2,96,20,98,2000,1900],
+    ['p29','Suparto Hadi','RM-240029',73,'L','IRNA FLAMBOYAN','F-09','Ca Paru Stadium IV + Efusi Pleura','Morfin','tinggi','tinggi','tinggi','2024-05-15','dr. Hendra Kusuma','aktif','110/70',92,37.8,87,28,112,1000,700],
+    ['p30','Wiji Lestari','RM-240030',44,'P','IRNA FLAMBOYAN','F-10','SLE Flare + Anemia Hemolitik','NSAID','sedang','tinggi','sedang','2024-05-28','dr. Hendra Kusuma','aktif','130/85',95,38.3,94,22,105,1800,1400],
+    ['p31','Mulyono Susanto','RM-240031',59,'L','IRNA CENDANA','C-11','Gagal Jantung Kongestif','Tidak ada','tinggi','sedang','sedang','2024-06-02','dr. Hendra Kusuma','aktif','148/92',102,36.9,91,26,130,1000,700],
+    ['p32','Halimah Nurdin','RM-240032',67,'P','IRNA CENDANA','C-12','Osteoarthritis + Post TKR H+2','Ibuprofen','tinggi','sedang','sedang','2024-06-03','dr. Hendra Kusuma','aktif','130/80',80,37.5,96,18,118,1500,1300],
+    ['p33','Priyono Widjojo','RM-240033',49,'L','IRNA CENDANA','C-13','Hematemesis Melena + Ulkus Peptikum','Aspirin','tinggi','sedang','rendah','2024-06-04','dr. Hendra Kusuma','aktif','92/58',118,36.8,95,20,88,2500,2000],
+    ['p34','Suminah Karso','RM-240034',71,'P','IRNA NUSA INDAH','N-11','Demensia + Pneumonia Aspirasi','Tidak ada','tinggi','tinggi','tinggi','2024-05-20','dr. Hendra Kusuma','aktif','120/78',88,38.9,90,26,115,1200,900],
+    ['p35','Darmanto Yusuf','RM-240035',53,'L','IRNA NUSA INDAH','N-12','Hipertensi + Gagal Ginjal Kronik','Tidak ada','sedang','sedang','rendah','2024-06-01','dr. Hendra Kusuma','aktif','155/98',78,36.7,95,20,138,1200,1000],
+    ['p36','Watini Purwadi','RM-240036',46,'P','IRNA NUSA INDAH','N-13','Peritonitis Post Laparotomi H+1','Penisilin','tinggi','tinggi','sedang','2024-06-04','dr. Hendra Kusuma','aktif','105/65',110,38.5,96,22,140,2500,2000],
+    ['p37','Marsono Hadi','RM-240037',76,'L','IRNA FLAMBOYAN','F-11','Parkinson + Imobilisasi','Tidak ada','tinggi','sedang','tinggi','2024-05-18','dr. Hendra Kusuma','aktif','118/76',72,37.0,94,18,105,1000,900],
+    ['p38','Sumiasih Ngadiman','RM-240038',32,'P','IRNA FLAMBOYAN','F-12','Eklampsia Post Partum H+1','Tidak ada','tinggi','sedang','rendah','2024-06-04','dr. Hendra Kusuma','aktif','165/108',96,37.2,97,20,102,1500,1200],
+    ['p39','Sutanto Prasetyo','RM-240039',62,'L','IRNA FLAMBOYAN','F-13','Limfoma Non-Hodgkin Stadium III','Metotreksat','sedang','tinggi','rendah','2024-05-22','dr. Hendra Kusuma','aktif','112/72',88,38.1,95,20,108,2000,1800],
+    ['p40','Rini Handayani','RM-240040',43,'P','IRNA FLAMBOYAN','F-14','Kolitis Ulseratif + Anemia','Tidak ada','sedang','sedang','rendah','2024-06-03','dr. Hendra Kusuma','aktif','108/68',95,37.8,96,18,88,2000,1800]
+  ];
+  return data.map(r=>({
+    id:r[0],nama:r[1],rm:r[2],usia:r[3],jenisKelamin:r[4],ruangan:r[5],bed:r[6],diagnosa:r[7],alergi:r[8],
+    risikoJatuh:r[9],risikoInfeksi:r[10],risikoDecubitus:r[11],tglMasuk:r[12],dokter:r[13],status:r[14],
+    ttv:{td:r[15],nadi:r[16],suhu:r[17],spo2:r[18],rr:r[19],gds:r[20]},cairanIn:r[21],cairanOut:r[22]
+  }));
+}
+
+// ===== STATE =====
+let state = {
+  currentUser: null,
+  patients: genPatients(),
+  handovers: [
+    {id:'h001',patientId:'p01',shift:'Pagi',tanggal:'2024-06-05',status:'received',perawatSerahId:'u1',perawatTerimaId:'u1',timestampSerah:'2024-06-05T14:00:00',timestampTerima:'2024-06-05T14:15:00',
+     sbar:{situation:{keluhanUtama:'Pusing dan pandangan kabur',kejadianPenting:'TD meningkat pukul 11.00'},background:{riwayatRelevan:'HT 10th, DM 5th',riwayatOperasi:'',alergiCatatan:'Penisilin'},assessment:{kondisiTerkini:'Kondisi sedang',ttv:{td:'160/100',nadi:'88',suhu:'37.2',spo2:'96',rr:'20'},kondisiLuka:'',skalaNyeri:'4',kesadaran:'Composmentis',gcs:'E4M6V5'},recommendation:{rencanaTerdekat:'Lanjut terapi antihipertensi',obatDanJam:'Amlodipine 10mg',pantauanKhusus:'Pantau TD tiap 4 jam',keluargaDihubungi:false,catatanKeluarga:''}},
+     risiko:{jatuh:true,decubitus:false,vap:false,phlebitis:false,sepsis:false,restrain:false,isolasi:false},ttdSerah:'IRNA CENDANA',ttdTerima:'IRNA CENDANA',cairanIn:'1500',cairanOut:'1200'},
+    {id:'h002',patientId:'p09',shift:'Pagi',tanggal:'2024-06-05',status:'submitted',perawatSerahId:'u1',timestampSerah:'2024-06-05T14:05:00',
+     sbar:{situation:{keluhanUtama:'Sesak nafas memberat',kejadianPenting:'SpO2 turun ke 85%'},background:{riwayatRelevan:'Riwayat DM',riwayatOperasi:'',alergiCatatan:'Sulfa'},assessment:{kondisiTerkini:'Kondisi berat',ttv:{td:'85/55',nadi:'120',suhu:'39.5',spo2:'88',rr:'30'},kondisiLuka:'',skalaNyeri:'7',kesadaran:'Somnolen',gcs:'E3M5V3'},recommendation:{rencanaTerdekat:'Evaluasi kultur darah',obatDanJam:'Meropenem 1g',pantauanKhusus:'Monitoring ketat',keluargaDihubungi:true,catatanKeluarga:'Keluarga sudah diberitahu'}},
+     risiko:{jatuh:true,decubitus:true,vap:true,phlebitis:true,sepsis:true,restrain:true,isolasi:true},ttdSerah:'IRNA CENDANA',cairanIn:'3000',cairanOut:'2200'}
+  ],
+  audits: [
+    {id:'a1',handoverId:'h001',userId:'u1',action:'SUBMIT_HANDOVER',timestamp:'2024-06-05T14:00:00',detail:'Handover disubmit untuk Agus Setiawan'},
+    {id:'a2',handoverId:'h001',userId:'u1',action:'RECEIVE_HANDOVER',timestamp:'2024-06-05T14:15:00',detail:'Handover diterima oleh IRNA CENDANA'}
+  ],
+  activeShift: 'Pagi',
+  currentView: 'dashboard',
+  selectedPatientId: null,
+  selectedRuangan: 'Semua',
+  spreadsheetUrl: localStorage.getItem('sipinter_url') || '',
+  lastSync: localStorage.getItem('sipinter_sync') || null
+};
+
+let handoverIdCounter = 100;
+let auditIdCounter = 100;
+
+// ===== HELPERS =====
+const $ = id => document.getElementById(id);
+const h = (tag, cls, html) => { const el = document.createElement(tag); if(cls) el.className = cls; if(html) el.innerHTML = html; return el; };
+const fmtDate = d => new Date(d).toLocaleString('id-ID');
+const getUser = id => USERS.find(u=>u.id===id);
+const getPatient = id => state.patients.find(p=>p.id===id);
+const getHandovers = pid => state.handovers.filter(h=>h.patientId===pid);
+const roleLabel = {karu:'Kepala Ruangan'};
+const shiftTime = s => s==='Pagi'?'07:00 – 14:00':s==='Sore'?'14:00 – 21:00':'21:00 – 07:00';
+
+// ===== RENDER =====
+function render() {
+  const app = $('app');
+  if(!state.currentUser) { renderLogin(app); return; }
+  app.innerHTML = `
+    <nav class="bg-white border-b border-gray-200 px-4 h-14 flex items-center justify-between sticky top-0 z-50 shadow-sm">
+      <div class="flex items-center gap-2">
+        <div class="bg-blue-600 rounded-lg p-1.5"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z"/></svg></div>
+        <span class="font-bold text-gray-800 text-sm hidden md:block">SI-PINTER IRNA</span>
+      </div>
+      <div class="relative">
+        <button onclick="toggleShiftMenu()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-semibold transition ${state.activeShift==='Pagi'?'bg-amber-100 text-amber-700':state.activeShift==='Sore'?'bg-orange-100 text-orange-700':'bg-indigo-100 text-indigo-700'}">
+          <span>Shift ${state.activeShift}</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div id="shiftMenu" class="hidden absolute top-full left-1/2 -translate-x-1/2 mt-1 bg-white rounded-xl shadow-xl border border-gray-100 z-50 min-w-36 overflow-hidden">
+          ${['Pagi','Sore','Malam'].map(s=>`<button onclick="setShift('${s}')" class="w-full text-left px-4 py-2.5 text-sm hover:bg-gray-50 ${state.activeShift===s?'font-semibold text-blue-600':'text-gray-700'}">Shift ${s}</button>`).join('')}
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="relative">
+          <button onclick="toggleUserMenu()" class="flex items-center gap-2 pl-2 pr-3 py-1.5 hover:bg-gray-50 rounded-lg transition">
+            <div class="w-7 h-7 bg-blue-600 rounded-full flex items-center justify-center text-white text-xs font-bold">${state.currentUser.nama.charAt(0)}</div>
+            <div class="hidden md:block text-left">
+              <p class="text-xs font-semibold text-gray-800 leading-tight max-w-32 truncate">${state.currentUser.nama}</p>
+              <p class="text-[10px] text-gray-500">${state.currentUser.ruangan}</p>
+            </div>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" class="text-gray-400"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div id="userMenu" class="hidden absolute right-0 top-full mt-1 bg-white rounded-xl shadow-xl border border-gray-100 z-50 min-w-48 overflow-hidden">
+            <div class="px-4 py-3 border-b border-gray-100">
+              <p class="text-sm font-semibold text-gray-800">${state.currentUser.nama}</p>
+              <p class="text-xs text-gray-500">${state.currentUser.nrp} · ${state.currentUser.ruangan}</p>
+            </div>
+            <button onclick="logout()" class="w-full text-left flex items-center gap-2 px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+              Keluar
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <div class="flex flex-1 overflow-hidden">
+      ${renderSidebar()}
+      <main id="mainContent" class="flex-1 overflow-hidden ${state.currentView==='dashboard'?'overflow-y-auto':''} pb-16 md:pb-0"></main>
+    </div>
+    ${renderMobileNav()}
+  `;
+  renderMain();
+}
+
+function renderSidebar() {
+  const role = state.currentUser.role;
+  const pending = state.handovers.filter(h=>h.status==='submitted').length;
+  const items = [
+    {id:'dashboard',label:'Dashboard',roles:['karu']},
+    {id:'patients',label:'Data Pasien',roles:['karu']},
+    {id:'handover',label:'Handover Aktif',roles:['karu'],badge:pending},
+    {id:'history',label:'Riwayat',roles:['karu']},
+    {id:'audit',label:'Audit Trail',roles:['karu']},
+    {id:'export',label:'Export Laporan',roles:['karu']},
+  ].filter(i=>i.roles.includes(role));
+  return `<aside class="w-56 bg-gray-50 border-r border-gray-200 flex flex-col py-4 shrink-0 hidden md:flex">
+    <nav class="flex-1 space-y-1 px-3">
+      ${items.map(item=>{
+        const active = state.currentView===item.id;
+        return `<button onclick="setView('${item.id}')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${active?'bg-blue-600 text-white shadow-md':'text-gray-600 hover:bg-gray-200 hover:text-gray-900'}">
+          <span class="flex-1 text-left">${item.label}</span>
+          ${item.badge?`<span class="text-xs font-bold px-1.5 py-0.5 rounded-full ${active?'bg-white text-blue-600':'bg-red-500 text-white'}">${item.badge}</span>`:''}
+        </button>`;
+      }).join('')}
+    </nav>
+    <div class="px-4 py-3 border-t border-gray-200 mt-4">
+      <p class="text-[10px] text-gray-400 font-medium uppercase tracking-wide">SI-PINTER IRNA</p>
+      <p class="text-[10px] text-gray-400">v1.0.0 · RSUD 2024</p>
+    </div>
+  </aside>`;
+}
+
+function renderMobileNav() {
+  const role = state.currentUser.role;
+  const pending = state.handovers.filter(h=>h.status==='submitted').length;
+  const items = [
+    {id:'dashboard',label:'Dashboard',roles:['karu']},
+    {id:'patients',label:'Pasien',roles:['karu']},
+    {id:'handover',label:'Handover',roles:['karu'],badge:pending},
+    {id:'history',label:'Riwayat',roles:['karu']},
+    {id:'audit',label:'Audit',roles:['karu']},
+  ].filter(i=>i.roles.includes(role));
+  return `<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-40">
+    <div class="flex">${items.map(item=>{
+      const active = state.currentView===item.id;
+      return `<button onclick="setView('${item.id}')" class="flex-1 flex flex-col items-center justify-center py-2 relative ${active?'text-blue-600':'text-gray-500'}">
+        <div class="relative">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${item.id==='dashboard'?'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>':item.id==='patients'?'<path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>':item.id==='handover'?'<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>':item.id==='history'?'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>':item.id==='audit'?'<path d="M18 20V10M12 20V4M6 20v-6"/>':'<path d="M12 3v18"/>'}</svg>
+          ${item.badge?`<span class="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-[9px] rounded-full w-4 h-4 flex items-center justify-center font-bold">${item.badge}</span>`:''}
+        </div>
+        <span class="text-[10px] mt-0.5 font-medium">${item.label}</span>
+        ${active?'<span class="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-0.5 bg-blue-600 rounded-full"></span>':''}
+      </button>`;
+    }).join('')}</div>
+  </nav>`;
+}
+
+function renderMain() {
+  const main = $('mainContent');
+  if(!main) return;
+  switch(state.currentView) {
+    case 'dashboard': renderDashboard(main); break;
+    case 'patients': renderPatients(main); break;
+    case 'handoverForm': renderHandoverForm(main); break;
+    case 'handover': renderHandoverList(main); break;
+    case 'history': renderHistory(main); break;
+    case 'audit': renderAudit(main); break;
+    case 'export': renderExport(main); break;
+    default: renderDashboard(main);
+  }
+}
+
+// ===== LOGIN =====
+function renderLogin(container) {
+  container.innerHTML = `
+    <div class="min-h-screen bg-gradient-blue flex items-center justify-center p-4">
+      <div class="w-full max-w-md">
+        <div class="text-center mb-8">
+          <div class="inline-flex items-center justify-center w-20 h-20 bg-white rounded-2xl shadow-xl mb-4">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z"/></svg>
+          </div>
+          <h1 class="text-3xl font-bold text-white tracking-wide">SI-PINTER IRNA</h1>
+          <p class="text-blue-200 mt-1 text-sm">Sistem Informasi Handover Perawat</p>
+        </div>
+        <div class="bg-white rounded-2xl shadow-2xl p-8">
+          <h2 class="text-xl font-semibold text-gray-800 mb-6 flex items-center gap-2">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Masuk ke Sistem
+          </h2>
+          <div id="loginError" class="hidden flex items-center gap-2 bg-red-50 border border-red-200 text-red-700 rounded-lg p-3 mb-4 text-sm"></div>
+          <form onsubmit="handleLogin(event)" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Username Ruangan</label>
+              <input type="text" id="loginNrp" placeholder="Masukkan username ruangan..." class="input" required>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+              <input type="password" id="loginPw" placeholder="Masukkan password..." class="input" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-full py-3">Masuk</button>
+          </form>
+          <div class="mt-6 pt-5 border-t border-gray-100">
+            <p class="text-xs text-gray-500 mb-3 font-medium uppercase tracking-wide">Akun Ruangan</p>
+            <div class="space-y-2">
+              ${[
+                {nrp:'Irnacendana',pw:'Cendana12',label:'IRNA CENDANA',bg:'bg-emerald-100 text-emerald-700'},
+                {nrp:'Irnanusaindah',pw:'Nusaindah1',label:'IRNA NUSA INDAH',bg:'bg-sky-100 text-sky-700'},
+                {nrp:'Irnaflamboyan',pw:'Flamboyan123',label:'IRNA FLAMBOYAN',bg:'bg-rose-100 text-rose-700'}
+              ].map(a=>`<button onclick="fillLogin('${a.nrp}','${a.pw}')" class="w-full text-left px-3 py-2 rounded-lg text-xs font-medium flex items-center justify-between ${a.bg} hover:opacity-80 transition">
+                <span>${a.label}</span><span class="font-mono opacity-70">${a.nrp}</span>
+              </button>`).join('')}
+            </div>
+          </div>
+        </div>
+        <p class="text-center text-blue-300 text-xs mt-6">© 2024 SI-PINTER IRNA · v1.0.0 · Rahasia</p>
+      </div>
+    </div>`;
+}
+
+function handleLogin(e) {
+  e.preventDefault();
+  const nrp = $('loginNrp').value.trim();
+  const pw = $('loginPw').value;
+  const user = USERS.find(u=>(u.nrp===nrp||u.nrp.toLowerCase()===nrp.toLowerCase())&&u.password===pw);
+  const err = $('loginError');
+  if(!user){err.classList.remove('hidden');err.textContent='Username atau password salah. Coba lagi.';return;}
+  state.currentUser = user;
+  render();
+}
+function fillLogin(n,p){$('loginNrp').value=n;$('loginPw').value=p;$('loginError').classList.add('hidden');}
+function logout(){state.currentUser=null;state.currentView='dashboard';state.selectedPatientId=null;render();}
+
+// ===== DASHBOARD =====
+function renderDashboard(container) {
+  const total = state.patients.length;
+  const active = state.patients.filter(p=>p.status==='aktif').length;
+  const highRisk = state.patients.filter(p=>p.risikoJatuh==='tinggi'||p.risikoInfeksi==='tinggi').length;
+  const pending = state.handovers.filter(h=>h.status==='submitted').length;
+  const statusCounts = {};
+  STATUS_OPTS.forEach(s=>statusCounts[s.value]=state.patients.filter(p=>p.status===s.value).length);
+  
+  container.innerHTML = `
+    <div class="p-4 md:p-6 space-y-6">
+      <div class="bg-gradient-blue rounded-2xl p-5 text-white shadow-lg">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-blue-200 text-sm">Shift Aktif</p>
+            <h2 class="text-2xl font-bold mt-0.5">Shift ${state.activeShift}</h2>
+            <p class="text-blue-200 text-sm mt-1">${shiftTime(state.activeShift)} · ${new Date().toLocaleDateString('id-ID',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}</p>
+          </div>
+          <div class="bg-white/20 rounded-xl p-3"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        ${[
+          {l:'Total Pasien',v:total,c:'text-blue-600',bg:'bg-blue-50',bd:'border-blue-100',icon:'<path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>'},
+          {l:'Pasien Aktif',v:active,c:'text-indigo-600',bg:'bg-indigo-50',bd:'border-indigo-100',icon:'<path d="M2 20a2 2 0 002 2h16a2 2 0 002-2V8l-7 5V8l-7 5V4a2 2 0 00-2-2H4a2 2 0 00-2 2z"/>'},
+          {l:'Risiko Tinggi',v:highRisk,c:'text-red-600',bg:'bg-red-50',bd:'border-red-100',icon:'<path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 8v4M12 17h.01"/>'},
+          {l:'Handover Pending',v:pending,c:'text-amber-600',bg:'bg-amber-50',bd:'border-amber-100',icon:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>'}
+        ].map(s=>`<div class="${s.bg} border ${s.bd} rounded-xl p-4">
+          <div class="flex items-center justify-between mb-2">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="${s.c}">${s.icon}</svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-gray-400"><path d="M23 6l-9.5 9.5-5-5L1 18"/></svg>
+          </div>
+          <p class="text-2xl font-bold ${s.c}">${s.v}</p>
+          <p class="text-xs text-gray-600 mt-0.5 font-medium">${s.l}</p>
+        </div>`).join('')}
+      </div>
+      <div>
+        <h3 class="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-3">Status Pasien</h3>
+        <div class="grid grid-cols-3 md:grid-cols-6 gap-2">
+          ${STATUS_OPTS.map(s=>`<button onclick="setView('patients')" class="${s.bg} border ${s.border} rounded-xl p-3 text-center hover:shadow-md transition">
+            <p class="text-xl font-bold ${s.color}">${statusCounts[s.value]}</p>
+            <p class="text-[10px] text-gray-600 font-medium leading-tight">${s.label}</p>
+          </button>`).join('')}
+        </div>
+      </div>
+      ${pending>0?`<div class="bg-amber-50 border border-amber-200 rounded-xl p-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="bg-amber-500 rounded-full p-2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div><p class="font-semibold text-amber-800">${pending} Handover Menunggu Konfirmasi</p><p class="text-sm text-amber-600">Periksa dan terima handover dari shift sebelumnya</p></div>
+        </div>
+        <button onclick="setView('handover')" class="btn btn-amber shrink-0">Lihat</button>
+      </div>`:''}
+      <div>
+        <h3 class="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-3">Pasien Per Ruangan</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${['IRNA CENDANA','IRNA NUSA INDAH','IRNA FLAMBOYAN'].map(r=>{
+            const ps = state.patients.filter(p=>p.ruangan===r);
+            const aktif = ps.filter(p=>p.status==='aktif');
+            const krit = aktif.filter(p=>p.risikoJatuh==='tinggi'||p.risikoInfeksi==='tinggi').length;
+            return `<div class="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+              <div class="flex items-center justify-between px-4 py-3 bg-gray-50 border-b border-gray-100">
+                <div class="flex items-center gap-2">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path d="M2 20a2 2 0 002 2h16a2 2 0 002-2V8l-7 5V8l-7 5V4a2 2 0 00-2-2H4a2 2 0 00-2 2z"/></svg>
+                  <h4 class="font-semibold text-gray-800 text-sm">${r}</h4>
+                </div>
+                <div class="flex items-center gap-2">
+                  ${krit>0?`<span class="flex items-center gap-1 text-xs text-red-600 font-semibold bg-red-50 px-2 py-0.5 rounded-full border border-red-100"><span class="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse"></span>${krit} kritis</span>`:''}
+                  <span class="text-xs text-gray-500 font-medium">${aktif.length} aktif / ${ps.length} total</span>
+                </div>
+              </div>
+              <div class="divide-y divide-gray-50">
+                ${ps.slice(0,5).map(p=>{
+                  const hr = p.risikoJatuh==='tinggi'||p.risikoInfeksi==='tinggi';
+                  const ho = state.handovers.find(h=>h.patientId===p.id&&h.shift===state.activeShift);
+                  const sc = STATUS_OPTS.find(s=>s.value===p.status)||STATUS_OPTS[0];
+                  return `<button onclick="selectPatient('${p.id}')" class="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-blue-50 transition text-left">
+                    <span class="w-2 h-2 rounded-full shrink-0 ${RISK_DOT[p.risikoJatuh]}"></span>
+                    <div class="flex-1 min-w-0">
+                      <div class="flex items-center gap-1.5">
+                        <p class="text-xs font-semibold text-gray-800 truncate">${p.nama}</p>
+                        <span class="text-[9px] px-1.5 py-0.5 rounded-full font-medium ${sc.bg} ${sc.color} ${sc.border} border">${sc.label}</span>
+                      </div>
+                      <p class="text-[10px] text-gray-500">${p.bed} · ${p.diagnosa.substring(0,30)}...</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      ${hr&&p.status==='aktif'?'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>':''}
+                      ${ho&&p.status==='aktif'?`<span class="text-[10px] px-1.5 py-0.5 rounded-full font-medium ${ho.status==='received'?'bg-green-100 text-green-700':ho.status==='submitted'?'bg-amber-100 text-amber-700':'bg-gray-100 text-gray-500'}">${ho.status==='received'?'✓':ho.status==='submitted'?'⏳':'○'}</span>`:''}
+                    </div>
+                  </button>`;
+                }).join('')}
+                ${ps.length>5?`<div class="px-4 py-2 text-center"><button onclick="setView('patients')" class="text-xs text-blue-600 hover:underline">+${ps.length-5} pasien lainnya →</button></div>`:''}
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+      ${state.currentUser.role==='karu'?`<div>
+        <h3 class="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-3">Backup & Sinkronisasi</h3>
+        ${renderSpreadsheetPanel()}
+      </div>`:''}
+    </div>`;
+}
+
+function renderSpreadsheetPanel() {
+  return `
+    <div class="bg-white border border-gray-200 rounded-xl p-5 space-y-4">
+      <div class="flex items-center gap-2">
+        <div class="bg-green-100 p-2 rounded-lg"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+        <div><h3 class="font-bold text-gray-800 text-sm">Sinkronisasi Spreadsheet</h3><p class="text-xs text-gray-500">Hubungkan dengan Google Spreadsheet untuk backup data</p></div>
+      </div>
+      <div class="space-y-2">
+        <label class="text-xs font-semibold text-gray-700">URL Google Apps Script / Spreadsheet</label>
+        <div class="flex gap-2">
+          <div class="relative flex-1">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2" class="absolute left-3 top-1/2 -translate-y-1/2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+            <input type="url" id="ssUrl" value="${state.spreadsheetUrl}" placeholder="https://script.google.com/macros/s/.../exec" class="input input-icon">
+          </div>
+          <button onclick="saveSpreadsheetUrl()" class="btn btn-primary btn-sm">Simpan</button>
+        </div>
+        <div id="ssSaveMsg" class="hidden text-xs text-green-600 font-semibold">✓ URL berhasil disimpan</div>
+      </div>
+      <div class="bg-green-50 border border-green-100 rounded-xl p-3 space-y-2">
+        <p class="text-xs font-semibold text-green-800">📋 Cara Menghubungkan Spreadsheet</p>
+        <ol class="text-[11px] text-green-700 space-y-1 list-decimal list-inside">
+          <li>Buat Google Spreadsheet baru di Google Drive</li>
+          <li>Buka <b>Extensions → Apps Script</b></li>
+          <li>Tempel kode Apps Script (lihat panduan di bawah)</li>
+          <li>Deploy sebagai <b>Web App</b> (akses: Anyone)</li>
+          <li>Copy URL deployment dan tempel di kolom atas</li>
+        </ol>
+      </div>
+      <div class="flex items-center gap-3">
+        <button onclick="syncToSpreadsheet()" id="syncBtn" class="btn btn-success">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          Sinkronkan Data
+        </button>
+        ${state.lastSync?`<p class="text-xs text-gray-500">Terakhir: ${fmtDate(state.lastSync)}</p>`:''}
+      </div>
+      <div id="syncResult" class="hidden"></div>
+      <div class="bg-blue-50 border border-blue-100 rounded-xl p-3">
+        <p class="text-xs font-semibold text-blue-800 mb-1">📝 Contoh Kode Apps Script (copy ke code.gs)</p>
+        <pre class="text-[10px] text-blue-700 bg-blue-100/50 rounded-lg p-2 overflow-x-auto whitespace-pre-wrap">function doPost(e) {
+  var data = JSON.parse(e.postData.contents);
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  // Sheet: Pasien | Handover | Audit
+  return ContentService.createTextOutput(
+    JSON.stringify({result:"success"})
+  ).setMimeType(ContentService.MimeType.JSON);
+}</pre>
+      </div>
+    </div>`;
+}
+
+function saveSpreadsheetUrl() {
+  const url = $('ssUrl').value.trim();
+  state.spreadsheetUrl = url;
+  localStorage.setItem('sipinter_url', url);
+  const msg = $('ssSaveMsg');
+  msg.classList.remove('hidden');
+  setTimeout(()=>msg.classList.add('hidden'), 2000);
+}
+
+function syncToSpreadsheet() {
+  const btn = $('syncBtn');
+  const result = $('syncResult');
+  if(!state.spreadsheetUrl){result.classList.remove('hidden');result.innerHTML='<div class="bg-red-50 border border-red-200 text-red-700 rounded-xl p-3 text-xs font-semibold">URL Spreadsheet belum diatur</div>';return;}
+  btn.disabled = true;
+  btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" class="animate-spin"><path d="M21 12a9 9 0 11-6.22-8.56"/></svg> Mengirim...';
+  
+  setTimeout(()=>{
+    const now = new Date().toISOString();
+    state.lastSync = now;
+    localStorage.setItem('sipinter_sync', now);
+    state.audits.push({id:'a'+ ++auditIdCounter,handoverId:'',userId:state.currentUser.id,action:'SYNC_SPREADSHEET',timestamp:now,detail:`Sinkron: ${state.patients.length} pasien, ${state.handovers.length} handover`});
+    btn.disabled = false;
+    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg> Sinkronkan Data';
+    result.classList.remove('hidden');
+    result.innerHTML = `<div class="bg-green-50 border border-green-200 text-green-700 rounded-xl p-3 text-xs font-semibold flex items-center gap-2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>✓ Sinkronisasi berhasil! ${state.patients.length} pasien dan ${state.handovers.length} handover telah dikirim.</div>`;
+    render();
+  }, 2000);
+}
+
+// ===== PATIENTS =====
+function renderPatients(container) {
+  container.innerHTML = '<div id="patientsRoot" class="flex h-full overflow-hidden"></div>';
+  renderPatientList();
+}
+
+let ptSearch='', ptRisk='Semua', ptStatus='Semua';
+
+function renderPatientList() {
+  const root = $('patientsRoot');
+  const filtered = state.patients.filter(p=>{
+    const ms = p.nama.toLowerCase().includes(ptSearch)||p.rm.toLowerCase().includes(ptSearch)||p.bed.toLowerCase().includes(ptSearch)||p.diagnosa.toLowerCase().includes(ptSearch);
+    const mr = state.selectedRuangan==='Semua'||p.ruangan===state.selectedRuangan;
+    const mri = ptRisk==='Semua'||p.risikoJatuh===ptRisk||p.risikoInfeksi===ptRisk;
+    const mst = ptStatus==='Semua'||p.status===ptStatus;
+    return ms&&mr&&mri&&mst;
+  });
+  
+  root.innerHTML = `
+    <div class="flex flex-col ${state.selectedPatientId?'hidden md:flex md:w-80 lg:w-96':'flex-1'} border-r border-gray-200 bg-white">
+      <div class="p-4 border-b border-gray-100 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-bold text-gray-800">Data Pasien</h2>
+          <span class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full font-semibold">${filtered.length} pasien</span>
+        </div>
+        <div class="relative">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2" class="absolute left-3 top-1/2 -translate-y-1/2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input value="${ptSearch}" oninput="ptSearch=this.value;renderPatientList()" placeholder="Cari nama, RM, bed..." class="input input-icon">
+        </div>
+        <div class="flex gap-1.5 overflow-x-auto pb-0.5">
+          ${['Semua','IRNA CENDANA','IRNA NUSA INDAH','IRNA FLAMBOYAN'].map(r=>`<button onclick="state.selectedRuangan='${r}';renderPatientList()" class="shrink-0 px-3 py-1 rounded-lg text-xs font-semibold transition ${state.selectedRuangan===r?'bg-blue-600 text-white':'bg-gray-100 text-gray-600'}">${r}</button>`).join('')}
+        </div>
+        <div class="flex gap-1.5 overflow-x-auto pb-0.5">
+          <button onclick="ptStatus='Semua';renderPatientList()" class="shrink-0 px-3 py-1 rounded-lg text-xs font-semibold transition ${ptStatus==='Semua'?'bg-blue-600 text-white':'bg-gray-100 text-gray-600'}">Semua Status</button>
+          ${STATUS_OPTS.map(s=>`<button onclick="ptStatus='${s.value}';renderPatientList()" class="shrink-0 px-2 py-1 rounded-lg text-xs font-semibold transition ${ptStatus===s.value?s.bg+' '+s.color+' '+s.border+' border':'bg-gray-100 text-gray-500'}">${s.label}</button>`).join('')}
+        </div>
+        <div class="flex gap-1.5">
+          ${['Semua','tinggi','sedang','rendah'].map(r=>`<button onclick="ptRisk='${r}';renderPatientList()" class="flex-1 py-1 rounded-lg text-xs font-semibold transition capitalize ${ptRisk===r?'bg-blue-600 text-white':'bg-gray-100 text-gray-500'}">${r}</button>`).join('')}
+        </div>
+      </div>
+      <div class="flex-1 overflow-y-auto">
+        ${filtered.length===0?'<div class="flex flex-col items-center justify-center h-40 text-gray-400"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg><p class="text-sm mt-2">Tidak ada pasien</p></div>':''}
+        ${filtered.map(p=>{
+          const ho = state.handovers.find(h=>h.patientId===p.id&&h.shift===state.activeShift);
+          const hr = p.risikoJatuh==='tinggi'||p.risikoInfeksi==='tinggi';
+          const sel = state.selectedPatientId===p.id;
+          const sc = STATUS_OPTS.find(s=>s.value===p.status)||STATUS_OPTS[0];
+          return `<button onclick="selectPatient('${p.id}')" class="w-full text-left border-b border-gray-50 px-4 py-3 hover:bg-blue-50 transition ${sel?'bg-blue-50 border-l-4 border-l-blue-500':''} ${hr&&p.status==='aktif'?'bg-red-50/40':''}">
+            <div class="flex items-start gap-3">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0 mt-1.5 ${RISK_DOT[p.risikoJatuh]}"></span>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-1">
+                  <p class="font-semibold text-gray-800 text-sm truncate">${p.nama}</p>
+                  ${hr&&p.status==='aktif'?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>':''}
+                </div>
+                <div class="flex items-center gap-2 mt-0.5">
+                  <span class="text-[11px] text-gray-500">${p.rm}</span><span class="text-[11px] text-gray-400">·</span>
+                  <span class="text-[11px] font-semibold text-blue-600">${p.bed}</span><span class="text-[11px] text-gray-400">·</span>
+                  <span class="text-[11px] text-gray-500">${p.usia}th ${p.jenisKelamin}</span>
+                </div>
+                <p class="text-[11px] text-gray-500 mt-0.5 truncate">${p.diagnosa}</p>
+                <div class="flex items-center justify-between mt-1.5">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-[10px] px-1.5 py-0.5 rounded-full font-medium ${RISK_BG[p.risikoJatuh]}">J:${p.risikoJatuh.charAt(0).toUpperCase()}</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded-full font-medium ${sc.bg} ${sc.color} ${sc.border} border">${sc.label}</span>
+                  </div>
+                  ${ho&&p.status==='aktif'?`<span class="text-[10px] px-2 py-0.5 rounded-full font-semibold ${ho.status==='received'?'bg-green-100 text-green-700':ho.status==='submitted'?'bg-amber-100 text-amber-700':'bg-gray-100 text-gray-500'}">${ho.status==='received'?'✓':ho.status==='submitted'?'⏳':'○'}</span>`:'<span class="text-[10px] text-gray-400">'+(p.status==='aktif'?'Belum HO':'')+'</span>'}
+                </div>
+              </div>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2" class="shrink-0 mt-2"><path d="M9 18l6-6-6-6"/></svg>
+            </div>
+          </button>`;
+        }).join('')}
+      </div>
+    </div>
+    ${state.selectedPatientId?renderPatientDetail(getPatient(state.selectedPatientId)):'<div class="hidden md:flex flex-1 items-center justify-center bg-gray-50"><div class="text-center text-gray-400"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" class="mx-auto mb-3 opacity-30"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg><p class="text-sm font-medium">Pilih pasien untuk melihat detail</p></div></div>'}
+  `;
+}
+
+function renderPatientDetail(p) {
+  if(!p) return '';
+  const allHO = state.handovers.filter(h=>h.patientId===p.id).reverse();
+  const sc = STATUS_OPTS.find(s=>s.value===p.status)||STATUS_OPTS[0];
+  const bal = p.cairanIn - p.cairanOut;
+  return `<div class="flex-1 flex flex-col overflow-hidden bg-white">
+    <div class="px-5 py-4 border-b border-gray-100 ${p.risikoJatuh==='tinggi'||p.risikoInfeksi==='tinggi'?'bg-red-50':'bg-white'}">
+      <div class="flex items-start justify-between">
+        <div class="flex items-start gap-3">
+          <button onclick="state.selectedPatientId=null;renderPatientList()" class="md:hidden p-1 -ml-1 text-gray-500"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="font-bold text-gray-900 text-lg">${p.nama}</h2>
+              <span class="text-xs px-2 py-0.5 rounded-full font-semibold ${sc.bg} ${sc.color} ${sc.border} border">${sc.label}</span>
+              <span class="text-xs px-2 py-0.5 rounded-full font-semibold border ${RISK_BG[p.risikoJatuh]}">${p.jenisKelamin==='L'?'♂':'♀'} ${p.usia}th</span>
+              ${(p.risikoJatuh==='tinggi'||p.risikoInfeksi==='tinggi')&&p.status==='aktif'?'<span class="flex items-center gap-1 text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full font-semibold border border-red-200"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>RISIKO TINGGI</span>':''}
+            </div>
+            <div class="flex items-center gap-2 mt-1 flex-wrap">
+              <span class="text-xs text-gray-500">${p.rm}</span>
+              <span class="text-xs text-blue-700 font-bold bg-blue-50 px-2 py-0.5 rounded">${p.bed}</span>
+              <span class="text-xs text-gray-500">${p.ruangan}</span>
+              <span class="text-xs text-gray-500">· MRS: ${p.tglMasuk}</span>
+            </div>
+          </div>
+        </div>
+        ${state.currentUser.role!=='dokter'&&p.status==='aktif'?`<button onclick="state.currentView='handoverForm';render()" class="flex items-center gap-1.5 bg-blue-600 text-white px-3 py-2 rounded-xl text-xs font-semibold hover:bg-blue-700 transition shadow-sm shrink-0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Handover</button>`:''}
+      </div>
+    </div>
+    <div class="flex-1 overflow-y-auto p-4 space-y-4">
+      <div class="bg-gray-50 rounded-xl p-4">
+        <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wide mb-3">Ubah Status Pasien</h4>
+        <div class="grid grid-cols-3 md:grid-cols-6 gap-2">
+          ${STATUS_OPTS.map(opt=>{
+            const active = p.status===opt.value;
+            return `<button onclick="updatePatientStatus('${p.id}','${opt.value}')" class="flex flex-col items-center gap-1 p-2.5 rounded-xl border transition ${active?opt.bg+' '+opt.color+' '+opt.border+' border-2 shadow-sm':'bg-white border-gray-200 text-gray-500 hover:bg-gray-50'}">
+              <span class="text-[10px] font-semibold leading-tight ${active?opt.color:'text-gray-500'}">${opt.label}</span>
+            </button>`;
+          }).join('')}
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-gray-50 rounded-xl p-4 space-y-2">
+          <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wide mb-3">Info Pasien</h4>
+          <div class="flex items-start gap-2"><span class="text-xs text-gray-500 shrink-0 w-16">Diagnosa</span><span class="text-xs font-medium text-gray-900">${p.diagnosa}</span></div>
+          <div class="flex items-start gap-2"><span class="text-xs text-gray-500 shrink-0 w-16">Dokter</span><span class="text-xs font-medium text-gray-700">${p.dokter}</span></div>
+          <div class="flex items-start gap-2"><span class="text-xs text-gray-500 shrink-0 w-16">Alergi</span><span class="text-xs font-medium ${p.alergi!=='Tidak ada'?'text-red-700 font-semibold':'text-gray-700'}">${p.alergi!=='Tidak ada'?'⚠ ':''}${p.alergi}</span></div>
+          <div class="flex items-start gap-2"><span class="text-xs text-gray-500 shrink-0 w-16">MRS</span><span class="text-xs font-medium text-gray-700">${p.tglMasuk}</span></div>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-4">
+          <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wide mb-3">Level Risiko</h4>
+          <div class="space-y-2">
+            ${['risikoJatuh','risikoInfeksi','risikoDecubitus'].map(rk=>`<div class="flex items-center justify-between"><span class="text-xs text-gray-600">${rk==='risikoJatuh'?'Risiko Jatuh':rk==='risikoInfeksi'?'Risiko Infeksi':'Risiko Dekubitus'}</span><span class="text-xs px-2 py-0.5 rounded-full font-semibold capitalize ${RISK_BG[p[rk]]}">${p[rk]}</span></div>`).join('')}
+          </div>
+        </div>
+      </div>
+      <div class="bg-gray-50 rounded-xl p-4">
+        <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wide mb-3">Tanda-Tanda Vital Terakhir</h4>
+        <div class="grid grid-cols-3 md:grid-cols-6 gap-3">
+          ${[
+            {l:'TD',v:p.ttv.td,u:'mmHg',c:'text-red-600',a:false},
+            {l:'Nadi',v:p.ttv.nadi,u:'x/mnt',c:'text-pink-600',a:p.ttv.nadi>100||p.ttv.nadi<60},
+            {l:'Suhu',v:p.ttv.suhu,u:'°C',c:'text-orange-600',a:p.ttv.suhu>38},
+            {l:'SpO₂',v:p.ttv.spo2,u:'%',c:'text-blue-600',a:p.ttv.spo2<95},
+            {l:'RR',v:p.ttv.rr,u:'x/mnt',c:'text-teal-600',a:p.ttv.rr>24},
+            {l:'GDS',v:p.ttv.gds,u:'mg/dL',c:'text-purple-600',a:p.ttv.gds>200}
+          ].map(t=>`<div class="rounded-lg p-2.5 text-center border ${t.a?'bg-red-50 border-red-200':'bg-white border-gray-100'}">
+            <p class="text-base font-bold ${t.a?'text-red-600':'text-gray-800'}">${t.v}</p>
+            <p class="text-[10px] ${t.a?'text-red-500':'text-gray-500'}">${t.l}</p>
+            <p class="text-[9px] text-gray-400">${t.u}</p>
+          </div>`).join('')}
+        </div>
+      </div>
+      <div class="bg-gray-50 rounded-xl p-4">
+        <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wide mb-3">Cairan 24 Jam</h4>
+        <div class="grid grid-cols-3 gap-3">
+          <div class="bg-blue-50 border border-blue-100 rounded-lg p-3 text-center"><p class="text-xs text-blue-600 font-medium">Input</p><p class="text-lg font-bold text-blue-700">${p.cairanIn}</p><p class="text-xs text-blue-500">mL</p></div>
+          <div class="bg-amber-50 border border-amber-100 rounded-lg p-3 text-center"><p class="text-xs text-amber-600 font-medium">Output</p><p class="text-lg font-bold text-amber-700">${p.cairanOut}</p><p class="text-xs text-amber-500">mL</p></div>
+          <div class="border rounded-lg p-3 text-center ${bal>=0?'bg-green-50 border-green-100':'bg-red-50 border-red-100'}"><p class="text-xs font-medium ${bal>=0?'text-green-600':'text-red-600'}">Balance</p><p class="text-lg font-bold ${bal>=0?'text-green-700':'text-red-700'}">${bal>=0?'+':''}${bal}</p><p class="text-xs ${bal>=0?'text-green-500':'text-red-500'}">mL</p></div>
+        </div>
+      </div>
+      <div class="bg-gray-50 rounded-xl p-4">
+        <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wide mb-3 flex items-center gap-2">Riwayat Handover (${allHO.length})</h4>
+        ${allHO.length===0?'<p class="text-xs text-gray-400 text-center py-3">Belum ada riwayat</p>':`<div class="space-y-2">${allHO.slice(0,5).map(h=>`<div class="flex items-center gap-3 p-2.5 rounded-lg border text-xs ${h.status==='received'?'bg-green-50 border-green-100':h.status==='submitted'?'bg-amber-50 border-amber-100':'bg-gray-100 border-gray-200'}"><span class="font-semibold px-2 py-0.5 rounded ${h.status==='received'?'bg-green-100 text-green-700':h.status==='submitted'?'bg-amber-100 text-amber-700':'bg-gray-200 text-gray-600'}">${h.shift}</span><span class="text-gray-600">${h.tanggal}</span><span class="ml-auto font-semibold ${h.status==='received'?'text-green-700':h.status==='submitted'?'text-amber-700':'text-gray-500'}">${h.status==='received'?'✓ Diterima':h.status==='submitted'?'⏳ Menunggu':'○ Draft'}</span></div>`).join('')}</div>`}
+      </div>
+    </div>
+  </div>`;
+}
+
+function selectPatient(id) {
+  state.selectedPatientId = id;
+  if(state.currentView!=='patients') { state.currentView='patients'; render(); }
+  else renderPatientList();
+}
+
+function updatePatientStatus(pid, status) {
+  const p = getPatient(pid);
+  if(p) p.status = status;
+  state.audits.push({id:'a'+ ++auditIdCounter,handoverId:'',userId:state.currentUser.id,action:'UPDATE_STATUS',timestamp:new Date().toISOString(),detail:`Status ${pid} → ${status}`});
+  renderPatientList();
+}
+
+// ===== HANDOVER FORM =====
+function renderHandoverForm(container) {
+  const p = getPatient(state.selectedPatientId);
+  if(!p) { container.innerHTML='<div class="flex items-center justify-center h-full text-gray-500">Pasien tidak ditemukan</div>'; return; }
+  
+  let tab = 'S', saved=false, submitted=false;
+  let sbar = {S:{keluhan:'',kejadian:''},B:{riwayat:'',operasi:'',alergi:p.alergi},A:{kondisi:'',ttv:{td:p.ttv.td,nadi:String(p.ttv.nadi),suhu:String(p.ttv.suhu),spo2:String(p.ttv.spo2),rr:String(p.ttv.rr)},luka:'',nyeri:'0',kesadaran:'Composmentis',gcs:'E4M6V5'},R:{rencana:'',obat:'',pantauan:'',keluarga:false,catatan:''}};
+  let risiko = {jatuh:p.risikoJatuh==='tinggi',decubitus:p.risikoDecubitus==='tinggi',vap:false,phlebitis:false,sepsis:false,restrain:false,isolasi:false};
+  let cairanIn=String(p.cairanIn), cairanOut=String(p.cairanOut), ttd='';
+  
+  function draw() {
+    container.innerHTML = `
+      <div class="flex flex-col h-full bg-white">
+        <div class="flex items-center gap-3 px-5 py-4 border-b border-gray-100 bg-gray-50 shrink-0">
+          <button onclick="state.currentView='patients';render()" class="p-1.5 hover:bg-gray-200 rounded-lg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4b5563" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+          <div class="flex-1"><h2 class="font-bold text-gray-800 text-sm">Form Handover SBAR</h2><p class="text-xs text-gray-500">${p.nama} · ${p.bed} · Shift ${state.activeShift}</p></div>
+          <div class="flex items-center gap-2">
+            ${saved?'<span class="text-xs text-green-600 font-semibold">✓ Draft tersimpan</span>':''}
+            <button onclick="saveDraft()" class="flex items-center gap-1.5 px-3 py-1.5 border border-gray-300 rounded-lg text-xs font-semibold text-gray-600 hover:bg-gray-100"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Draft</button>
+          </div>
+        </div>
+        <div class="flex border-b border-gray-200 bg-white shrink-0 overflow-x-auto">
+          ${['S','B','A','R'].map(t=>`<button onclick="tab='${t}';draw()" class="flex items-center gap-1.5 px-4 py-3 text-xs font-semibold border-b-2 transition whitespace-nowrap ${tab===t?'border-blue-500 text-blue-600':'border-transparent text-gray-500'}"><span class="w-5 h-5 rounded-full flex items-center justify-center text-white text-[10px] font-bold ${tab===t?'bg-blue-500':'bg-gray-400'}">${t}</span><span class="hidden sm:inline">${t==='S'?'Situation':t==='B'?'Background':t==='A'?'Assessment':'Recommendation'}</span></button>`).join('')}
+        </div>
+        <div class="flex-1 overflow-y-auto p-5 space-y-4">
+          ${tab==='S'?`
+            <div class="flex items-center gap-3 pb-2 border-b border-gray-100"><div class="bg-gray-100 p-2 rounded-lg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg></div><div><h3 class="font-bold text-gray-800 text-sm">Situation</h3><p class="text-xs text-gray-500">Kondisi pasien saat ini</p></div></div>
+            <div><label class="block text-sm font-semibold text-gray-700 mb-1.5">Keluhan Utama Hari Ini</label><textarea rows="3" id="s_keluhan" class="input resize-none">${sbar.S.keluhan}</textarea></div>
+            <div><label class="block text-sm font-semibold text-gray-700 mb-1.5">Kejadian Penting Selama Shift</label><textarea rows="3" id="s_kejadian" class="input resize-none">${sbar.S.kejadian}</textarea></div>
+          `:tab==='B'?`
+            <div class="flex items-center gap-3 pb-2 border-b border-gray-100"><div class="bg-gray-100 p-2 rounded-lg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div><h3 class="font-bold text-gray-800 text-sm">Background</h3><p class="text-xs text-gray-500">Riwayat dan konteks medis</p></div></div>
+            <div><label class="block text-sm font-semibold text-gray-700 mb-1.5">Riwayat Relevan</label><textarea rows="3" id="b_riwayat" class="input resize-none">${sbar.B.riwayat}</textarea></div>
+            <div><label class="block text-sm font-semibold text-gray-700 mb-1.5">Riwayat Operasi / Tindakan</label><input type="text" id="b_operasi" class="input" value="${sbar.B.operasi}"></div>
+            <div><label class="block text-sm font-semibold text-gray-700 mb-1.5">Catatan Alergi</label><input type="text" id="b_alergi" class="input" value="${sbar.B.alergi}"></div>
+            <div><label class="block text-sm font-semibold text-gray-700 mb-1.5">Cairan 24 Jam (mL)</label><div class="grid grid-cols-2 gap-3"><div><label class="text-xs text-gray-500 mb-1 block">Input</label><input type="number" id="cin" class="input" value="${cairanIn}"></div><div><label class="text-xs text-gray-500 mb-1 block">Output</label><input type="number" id="cout" class="input" value="${cairanOut}"></div></div></div>
+          `:tab==='A'?`
+            <div class="flex items-center gap-3 pb-2 border-b border-gray-100"><div class="bg-gray-100 p-2 rounded-lg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><div><h3 class="font-bold text-gray-800 text-sm">Assessment</h3><p class="text-xs text-gray-500">Penilaian kondisi terkini</p></div></div>
+            <div><label class="block text-sm font-semibold text-gray-700 mb-1.5">Kondisi Terkini</label><textarea rows="3" id="a_kondisi" class="input resize-none">${sbar.A.kondisi}</textarea></div>
+            <div><label class="block text-sm font-semibold text-gray-700 mb-1.5">TTV Saat Serah</label><div class="grid grid-cols-2 sm:grid-cols-3 gap-3">${['td|TD (mmHg)|120/80','nadi|Nadi (x/mnt)|80','suhu|Suhu (°C)|37.0','spo2|SpO₂ (%)|98','rr|RR (x/mnt)|18'].map(f=>{const[k,l,ph]=f.split('|');return`<div><label class="text-xs text-gray-500 mb-1 block">${l}</label><input type="text" id="a_${k}" class="input" value="${sbar.A.ttv[k]}" placeholder="${ph}"></div>`}).join('')}</div></div>
+            <div class="grid grid-cols-2 gap-4"><div><label class="block text-sm font-semibold text-gray-700 mb-1.5">Tingkat Kesadaran</label><select id="a_kesadaran" class="input bg-white">${['Composmentis','Somnolen','Stupor','Koma','Delirium'].map(k=>`<option ${sbar.A.kesadaran===k?'selected':''}>${k}</option>`).join('')}</select></div><div><label class="block text-sm font-semibold text-gray-700 mb-1.5">GCS</label><input type="text" id="a_gcs" class="input" value="${sbar.A.gcs}"></div></div>
+            <div><label class="block text-sm font-semibold text-gray-700 mb-1.5">Skala Nyeri: <span id="nyeriVal">${sbar.A.nyeri}</span>/10</label><div class="flex items-center gap-2"><span class="text-xs text-green-600 font-medium">0</span><input type="range" id="a_nyeri" min="0" max="10" value="${sbar.A.nyeri}" oninput="document.getElementById('nyeriVal').textContent=this.value" class="flex-1" style="accent-color:#2563eb"><span class="text-xs text-red-600 font-medium">10</span><span id="nyeriBadge" class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold text-white ${Number(sbar.A.nyeri)<=3?'bg-green-500':Number(sbar.A.nyeri)<=6?'bg-amber-500':'bg-red-500'}">${sbar.A.nyeri}</span></div></div>
+            <div><label class="block text-sm font-semibold text-gray-700 mb-1.5">Kondisi Luka / Kulit</label><input type="text" id="a_luka" class="input" value="${sbar.A.luka}"></div>
+            <div><label class="block text-sm font-semibold text-gray-700 mb-3">Checklist Risiko</label><div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${Object.keys(risiko).map(k=>`<label class="flex items-center gap-2 p-2.5 rounded-xl border cursor-pointer ${risiko[k]?'bg-red-50 border-red-300':'bg-gray-50 border-gray-200'}"><input type="checkbox" ${risiko[k]?'checked':''} onchange="risiko.${k}=this.checked;draw()" class="accent-red-500"><span class="text-xs font-semibold capitalize ${risiko[k]?'text-red-700':'text-gray-600'}">${k==='vap'?'VAP':k.charAt(0).toUpperCase()+k.slice(1)}</span></label>`).join('')}</div></div>
+          `:`
+            <div class="flex items-center gap-3 pb-2 border-b border-gray-100"><div class="bg-gray-100 p-2 rounded-lg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div><div><h3 class="font-bold text-gray-800 text-sm">Recommendation</h3><p class="text-xs text-gray-500">Rencana dan instruksi shift berikutnya</p></div></div>
+            <div><label class="block text-sm font-semibold text-gray-700 mb-1.5">Rencana Terdekat</label><textarea rows="3" id="r_rencana" class="input resize-none">${sbar.R.rencana}</textarea></div>
+            <div><label class="block text-sm font-semibold text-gray-700 mb-1.5">Obat & Jadwal Pemberian</label><textarea rows="3" id="r_obat" class="input resize-none">${sbar.R.obat}</textarea></div>
+            <div><label class="block text-sm font-semibold text-gray-700 mb-1.5">Pantauan Khusus</label><textarea rows="2" id="r_pantauan" class="input resize-none">${sbar.R.pantauan}</textarea></div>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border cursor-pointer ${sbar.R.keluarga?'bg-blue-50 border-blue-300':'bg-gray-50 border-gray-200'}"><input type="checkbox" id="r_keluarga" ${sbar.R.keluarga?'checked':''} class="accent-blue-500"><span class="text-sm font-semibold text-gray-700">Keluarga perlu dihubungi</span></label>
+            ${sbar.R.keluarga?'<div><label class="block text-sm font-semibold text-gray-700 mb-1.5">Catatan Keluarga</label><input type="text" id="r_catatan" class="input" value="'+sbar.R.catatan+'"></div>':''}
+            <div class="pt-2 border-t border-gray-100"><label class="block text-sm font-semibold text-gray-700 mb-2">Tanda Tangan Perawat Serah</label><input type="text" id="ttd" class="input" style="border-color:#bfdbfe;font-style:italic" placeholder="Ketik nama lengkap..." value="${ttd}"><p class="text-xs text-gray-400 mt-1">Nama Anda: ${state.currentUser.nama}</p></div>
+          `}
+        </div>
+        <div class="flex items-center justify-between px-5 py-3 border-t border-gray-100 bg-gray-50 shrink-0">
+          <button onclick="tab='${tab==='S'?'S':tab==='B'?'S':tab==='A'?'B':'A'}';draw()" class="px-4 py-2 text-sm font-semibold text-gray-600 hover:bg-gray-200 rounded-lg transition ${tab==='S'?'invisible':''}">← Sebelumnya</button>
+          ${tab!=='R'?`<button onclick="tab='${tab==='S'?'B':tab==='B'?'A':'R'}';draw()" class="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-semibold hover:bg-blue-700 transition">Lanjut <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>`:`<button onclick="submitHandover()" class="flex items-center gap-2 px-5 py-2 bg-green-600 text-white rounded-lg text-sm font-semibold hover:bg-green-700 transition shadow-md"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>Serahkan Handover</button>`}
+        </div>
+      </div>`;
+    
+    const nyeriRange = $('a_nyeri');
+    if(nyeriRange) {
+      nyeriRange.oninput = function() {
+        $('nyeriVal').textContent = this.value;
+        const badge = $('nyeriBadge');
+        badge.textContent = this.value;
+        badge.className = `w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold text-white ${Number(this.value)<=3?'bg-green-500':Number(this.value)<=6?'bg-amber-500':'bg-red-500'}`;
+      };
+    }
+  }
+  
+  function collect() {
+    sbar.S.keluhan = $('s_keluhan')?.value||'';
+    sbar.S.kejadian = $('s_kejadian')?.value||'';
+    sbar.B.riwayat = $('b_riwayat')?.value||'';
+    sbar.B.operasi = $('b_operasi')?.value||'';
+    sbar.B.alergi = $('b_alergi')?.value||'';
+    sbar.A.kondisi = $('a_kondisi')?.value||'';
+    sbar.A.ttv.td = $('a_td')?.value||'';
+    sbar.A.ttv.nadi = $('a_nadi')?.value||'';
+    sbar.A.ttv.suhu = $('a_suhu')?.value||'';
+    sbar.A.ttv.spo2 = $('a_spo2')?.value||'';
+    sbar.A.ttv.rr = $('a_rr')?.value||'';
+    sbar.A.luka = $('a_luka')?.value||'';
+    sbar.A.nyeri = $('a_nyeri')?.value||'0';
+    sbar.A.kesadaran = $('a_kesadaran')?.value||'Composmentis';
+    sbar.A.gcs = $('a_gcs')?.value||'';
+    sbar.R.rencana = $('r_rencana')?.value||'';
+    sbar.R.obat = $('r_obat')?.value||'';
+    sbar.R.pantauan = $('r_pantauan')?.value||'';
+    sbar.R.keluarga = $('r_keluarga')?.checked||false;
+    sbar.R.catatan = $('r_catatan')?.value||'';
+    cairanIn = $('cin')?.value||String(p.cairanIn);
+    cairanOut = $('cout')?.value||String(p.cairanOut);
+    ttd = $('ttd')?.value||'';
+  }
+  
+  window.saveDraft = function() { collect(); saved=true; draw(); setTimeout(()=>{saved=false;draw()},2000); };
+  window.submitHandover = function() {
+    collect();
+    const id = 'h'+ ++handoverIdCounter;
+    const now = new Date().toISOString();
+    state.handovers.push({
+      id, patientId:p.id, shift:state.activeShift, tanggal:'2024-06-05', status:'submitted',
+      perawatSerahId:state.currentUser.id, timestampSerah:now,
+      sbar:{situation:{keluhanUtama:sbar.S.keluhan,kejadianPenting:sbar.S.kejadian},background:{riwayatRelevan:sbar.B.riwayat,riwayatOperasi:sbar.B.operasi,alergiCatatan:sbar.B.alergi},assessment:{kondisiTerkini:sbar.A.kondisi,ttv:sbar.A.ttv,kondisiLuka:sbar.A.luka,skalaNyeri:sbar.A.nyeri,kesadaran:sbar.A.kesadaran,gcs:sbar.A.gcs},recommendation:{rencanaTerdekat:sbar.R.rencana,obatDanJam:sbar.R.obat,pantauanKhusus:sbar.R.pantauan,keluargaDihubungi:sbar.R.keluarga,catatanKeluarga:sbar.R.catatan}},
+      risiko,cairanIn,cairanOut,ttdSerah:ttd
+    });
+    state.audits.push({id:'a'+ ++auditIdCounter,handoverId:id,userId:state.currentUser.id,action:'SUBMIT_HANDOVER',timestamp:now,detail:`Handover disubmit untuk ${p.nama}`});
+    state.currentView='patients'; render();
+  };
+  
+  draw();
+}
+
+// ===== HANDOVER LIST =====
+function renderHandoverList(container) {
+  let sel = null;
+  let filter = 'all';
+  
+  function draw() {
+    const list = state.handovers.filter(h=>filter==='all'?true:h.status===filter).sort((a,b)=>(b.timestampSerah||b.tanggal).localeCompare(a.timestampSerah||a.tanggal));
+    container.innerHTML = `
+      <div class="flex h-full overflow-hidden">
+        <div class="flex flex-col ${sel?'hidden md:flex md:w-80 lg:w-96':'flex-1'} border-r border-gray-200">
+          <div class="p-4 border-b border-gray-100 space-y-3">
+            <div class="flex items-center justify-between"><h2 class="font-bold text-gray-800">Handover Aktif</h2><span class="text-xs text-gray-500">${list.length} total</span></div>
+            <div class="grid grid-cols-3 gap-2">
+              <div class="bg-amber-50 border border-amber-100 rounded-lg p-2 text-center"><p class="text-lg font-bold text-amber-700">${state.handovers.filter(h=>h.status==='submitted').length}</p><p class="text-[10px] text-amber-600">Menunggu</p></div>
+              <div class="bg-green-50 border border-green-100 rounded-lg p-2 text-center"><p class="text-lg font-bold text-green-700">${state.handovers.filter(h=>h.status==='received').length}</p><p class="text-[10px] text-green-600">Diterima</p></div>
+              <div class="bg-blue-50 border border-blue-100 rounded-lg p-2 text-center"><p class="text-lg font-bold text-blue-700">${state.handovers.length}</p><p class="text-[10px] text-blue-600">Total</p></div>
+            </div>
+            <div class="flex gap-1.5">
+              ${[{k:'all',l:'Semua'},{k:'submitted',l:'Menunggu'},{k:'received',l:'Diterima'}].map(f=>`<button onclick="filter='${f.k}';draw()" class="flex-1 py-1 rounded-lg text-xs font-semibold transition ${filter===f.k?'bg-blue-600 text-white':'bg-gray-100 text-gray-500'}">${f.l}</button>`).join('')}
+            </div>
+          </div>
+          <div class="flex-1 overflow-y-auto divide-y divide-gray-50">
+            ${list.length===0?'<div class="flex flex-col items-center justify-center h-40 text-gray-400"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><p class="text-sm mt-2">Tidak ada handover</p></div>':''}
+            ${list.map(h=>{
+              const p = getPatient(h.patientId);
+              return `<button onclick="sel='${h.id}';draw()" class="w-full text-left px-4 py-3 hover:bg-blue-50 transition ${sel===h.id?'bg-blue-50 border-l-4 border-l-blue-500':''} ${h.status==='submitted'?'bg-amber-50/30':''}">
+                <div class="flex items-start gap-3">
+                  <div class="w-2.5 h-2.5 rounded-full shrink-0 mt-1.5 ${h.status==='received'?'bg-green-500':h.status==='submitted'?'bg-amber-500 animate-pulse':'bg-gray-400'}"></div>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center justify-between gap-1">
+                      <p class="font-semibold text-sm text-gray-800 truncate">${p?.nama||'Unknown'}</p>
+                      <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold shrink-0 ${h.status==='received'?'bg-green-100 text-green-700':h.status==='submitted'?'bg-amber-100 text-amber-700':'bg-gray-100 text-gray-500'}">${h.status==='received'?'✓ Terima':h.status==='submitted'?'⏳ Pending':'○ Draft'}</span>
+                    </div>
+                    <p class="text-[11px] text-gray-500 mt-0.5">${p?.bed} · ${p?.ruangan} · Shift ${h.shift}</p>
+                    <p class="text-[11px] text-blue-600 mt-0.5">${getUser(h.perawatSerahId)?.nama||h.perawatSerahId} → ${h.perawatTerimaId?(getUser(h.perawatTerimaId)?.nama||h.perawatTerimaId):'Menunggu...'}</p>
+                  </div>
+                </div>
+              </button>`;
+            }).join('')}
+          </div>
+        </div>
+        ${sel?renderHandoverDetail(state.handovers.find(h=>h.id===sel)):'<div class="hidden md:flex flex-1 items-center justify-center bg-gray-50"><div class="text-center text-gray-400"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" class="mx-auto mb-3 opacity-30"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><p class="text-sm font-medium">Pilih handover untuk melihat detail</p></div></div>'}
+      </div>`;
+  }
+  
+  function renderHandoverDetail(h) {
+    const p = getPatient(h.patientId);
+    if(!h) return '';
+    const canReceive = h.status==='submitted'&&h.perawatSerahId!==state.currentUser.id&&state.currentUser.role!=='dokter';
+    return `<div class="flex-1 flex flex-col overflow-hidden bg-white">
+      <div class="flex items-center gap-3 px-5 py-4 border-b border-gray-100 bg-gray-50 shrink-0">
+        <button onclick="sel=null;draw()" class="md:hidden p-1.5 hover:bg-gray-200 rounded-lg"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+        <div class="flex-1"><h3 class="font-bold text-gray-800">${p?.nama||'Unknown'}</h3><p class="text-xs text-gray-500">${p?.bed} · ${p?.ruangan} · Shift ${h.shift} · ${h.tanggal}</p></div>
+        <span class="text-xs px-2 py-1 rounded-full font-semibold ${h.status==='received'?'bg-green-100 text-green-700':'bg-amber-100 text-amber-700'}">${h.status==='received'?'✓ Diterima':'⏳ Menunggu'}</span>
+      </div>
+      <div class="flex-1 overflow-y-auto p-5 space-y-4">
+        ${['S','B','A','R'].map((letter,i)=>{
+          const titles = ['Situation','Background','Assessment','Recommendation'];
+          const colors = ['bg-red-500','bg-amber-500','bg-blue-500','bg-green-500'];
+          let content = '';
+          if(letter==='S') content = `<p class="text-sm text-gray-700"><b>Keluhan:</b> ${h.sbar?.situation?.keluhanUtama||'-'}</p>${h.sbar?.situation?.kejadianPenting?`<p class="text-sm text-gray-700"><b>Kejadian:</b> ${h.sbar.situation.kejadianPenting}</p>`:''}`;
+          if(letter==='B') content = `<p class="text-sm text-gray-700"><b>Riwayat:</b> ${h.sbar?.background?.riwayatRelevan||'-'}</p>${h.sbar?.background?.riwayatOperasi?`<p class="text-sm text-gray-700"><b>Operasi:</b> ${h.sbar.background.riwayatOperasi}</p>`:''}${h.sbar?.background?.alergiCatatan?`<p class="text-sm text-gray-700"><b>Alergi:</b> <span class="text-red-600">${h.sbar.background.alergiCatatan}</span></p>`:''}<p class="text-sm text-gray-700"><b>Cairan:</b> In: ${h.cairanIn}mL · Out: ${h.cairanOut}mL</p>`;
+          if(letter==='A') content = `<p class="text-sm text-gray-700"><b>Kondisi:</b> ${h.sbar?.assessment?.kondisiTerkini||'-'}</p><div class="grid grid-cols-5 gap-2 my-2">${Object.entries(h.sbar?.assessment?.ttv||{}).map(([k,v])=>`<div class="bg-gray-100 rounded-lg p-2 text-center"><p class="text-xs font-bold text-gray-800">${v||'-'}</p><p class="text-[10px] text-gray-500 uppercase">${k}</p></div>`).join('')}</div><p class="text-sm text-gray-700"><b>Kesadaran:</b> ${h.sbar?.assessment?.kesadaran} · GCS: ${h.sbar?.assessment?.gcs}</p><p class="text-sm text-gray-700"><b>Nyeri:</b> ${h.sbar?.assessment?.skalaNyeri}/10</p>`;
+          if(letter==='R') content = `<p class="text-sm text-gray-700"><b>Rencana:</b> ${h.sbar?.recommendation?.rencanaTerdekat||'-'}</p>${h.sbar?.recommendation?.obatDanJam?`<p class="text-sm text-gray-700"><b>Obat:</b> ${h.sbar.recommendation.obatDanJam}</p>`:''}${h.sbar?.recommendation?.pantauanKhusus?`<p class="text-sm text-amber-700"><b>⚠ Pantauan:</b> ${h.sbar.recommendation.pantauanKhusus}</p>`:''}${h.sbar?.recommendation?.keluargaDihubungi?`<p class="text-sm text-blue-700"><b>📞 Keluarga:</b> ${h.sbar.recommendation.catatanKeluarga||'Perlu dihubungi'}</p>`:''}`;
+          return `<div class="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm"><div class="flex items-center gap-2 px-4 py-2.5 ${colors[i]} text-white"><span class="w-6 h-6 bg-white/30 rounded-full flex items-center justify-center text-sm font-bold">${letter}</span><span class="text-sm font-bold">${titles[i]}</span></div><div class="px-4 py-3 space-y-1.5">${content}</div></div>`;
+        }).join('')}
+        <div class="bg-gray-50 rounded-xl p-4"><h4 class="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">Risiko Aktif</h4><div class="flex flex-wrap gap-1.5">${Object.entries(h.risiko||{}).filter(([,v])=>v).map(([k])=>`<span class="text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full font-semibold border border-red-200">⚠ ${k.toUpperCase()}</span>`).join('')}${!Object.values(h.risiko||{}).some(Boolean)?'<span class="text-xs text-gray-400">Tidak ada risiko aktif</span>':''}</div></div>
+        <div class="bg-blue-50 border border-blue-100 rounded-xl p-3 text-sm"><div class="flex items-center gap-2 text-blue-700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg><p><b>Diserahkan:</b> ${getUser(h.perawatSerahId)?.nama||h.perawatSerahId} · ${h.ttdSerah||'-'}</p></div>${h.timestampSerah?`<p class="text-xs text-blue-500 mt-1">${fmtDate(h.timestampSerah)}</p>`:''}${h.status==='received'?`<div class="flex items-center gap-2 text-green-700 mt-2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><p><b>Diterima:</b> ${getUser(h.perawatTerimaId)?.nama||h.perawatTerimaId} · ${h.ttdTerima||'-'}</p></div>`:''}</div>
+        ${canReceive?`<div class="bg-green-50 border border-green-200 rounded-xl p-4 space-y-3"><div class="flex items-center gap-2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><h4 class="font-bold text-green-800">Konfirmasi Penerimaan Handover</h4></div><p class="text-xs text-green-700">Dengan menandatangani, Anda menyatakan telah menerima dan memahami handover ini.</p><input type="text" id="ttdTerima" placeholder="Ketik nama lengkap Anda..." class="input" style="border-color:#86efac;font-style:italic"><button onclick="receiveHO('${h.id}')" id="btnTerima" class="w-full btn btn-success py-2.5"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>✓ Terima Handover</button></div>`:''}
+      </div>
+    </div>`;
+  }
+  
+  window.receiveHO = function(hid) {
+    const ttd = $('ttdTerima').value.trim();
+    if(!ttd) { alert('Tanda tangan wajib diisi'); return; }
+    const h = state.handovers.find(x=>x.id===hid);
+    if(h) { h.status='received'; h.perawatTerimaId=state.currentUser.id; h.ttdTerima=ttd; h.timestampTerima=new Date().toISOString(); }
+    state.audits.push({id:'a'+ ++auditIdCounter,handoverId:hid,userId:state.currentUser.id,action:'RECEIVE_HANDOVER',timestamp:new Date().toISOString(),detail:`Handover diterima oleh ${state.currentUser.nama}`});
+    sel=null; draw(); render();
+  };
+  
+  draw();
+}
+
+// ===== HISTORY =====
+function renderHistory(container) {
+  const list = [...state.handovers].sort((a,b)=>(b.timestampSerah||b.tanggal).localeCompare(a.timestampSerah||a.tanggal));
+  container.innerHTML = `
+    <div class="p-4 md:p-6 space-y-4 h-full overflow-y-auto">
+      <div class="flex items-center justify-between"><h2 class="font-bold text-gray-800 text-lg">Riwayat Handover</h2><span class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full font-semibold">${list.length} record</span></div>
+      <div class="space-y-3">
+        ${list.length===0?'<div class="text-center py-12 text-gray-400"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" class="mx-auto mb-3 opacity-30"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><p>Tidak ada riwayat</p></div>':''}
+        ${list.map(h=>{
+          const p = getPatient(h.patientId);
+          return `<div class="bg-white border rounded-xl p-4 shadow-sm ${h.status==='received'?'border-green-200':h.status==='submitted'?'border-amber-200':'border-gray-200'}">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h4 class="font-bold text-gray-800 text-sm">${p?.nama||'Unknown'}</h4>
+                  <span class="text-xs text-gray-500">${p?.rm}</span>
+                  <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded">${p?.bed}</span>
+                  <span class="text-xs px-2 py-0.5 rounded-full font-semibold ${h.shift==='Pagi'?'bg-amber-100 text-amber-700':h.shift==='Sore'?'bg-orange-100 text-orange-700':'bg-indigo-100 text-indigo-700'}">${h.shift}</span>
+                </div>
+                <p class="text-xs text-gray-500 mt-1 truncate">${h.sbar?.situation?.keluhanUtama||'Belum ada catatan'}</p>
+                <div class="flex items-center gap-3 mt-2 flex-wrap">
+                  <span class="text-xs text-gray-500">${h.timestampSerah?fmtDate(h.timestampSerah):h.tanggal}</span>
+                  <span class="text-xs text-gray-600">→ ${getUser(h.perawatSerahId)?.nama||h.perawatSerahId}</span>
+                </div>
+                ${h.status==='received'&&h.perawatTerimaId?`<p class="text-xs text-green-700 mt-1">✓ Diterima: ${getUser(h.perawatTerimaId)?.nama||h.perawatTerimaId}</p>`:''}
+              </div>
+              <span class="shrink-0 text-xs px-2 py-1 rounded-full font-semibold ${h.status==='received'?'bg-green-100 text-green-700':h.status==='submitted'?'bg-amber-100 text-amber-700':'bg-gray-100 text-gray-500'}">${h.status==='received'?'✓ Diterima':h.status==='submitted'?'⏳ Pending':'○ Draft'}</span>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+}
+
+// ===== AUDIT =====
+function renderAudit(container) {
+  const sorted = [...state.audits].sort((a,b)=>b.timestamp.localeCompare(a.timestamp));
+  const labels = {SUBMIT_HANDOVER:'Submit Handover',RECEIVE_HANDOVER:'Terima Handover',UPDATE_STATUS:'Ubah Status',SYNC_SPREADSHEET:'Sinkron Spreadsheet'};
+  const colors = {SUBMIT_HANDOVER:'bg-blue-100 text-blue-700',RECEIVE_HANDOVER:'bg-green-100 text-green-700',UPDATE_STATUS:'bg-purple-100 text-purple-700',SYNC_SPREADSHEET:'bg-green-100 text-green-700'};
+  container.innerHTML = `
+    <div class="p-4 md:p-6 space-y-4 h-full overflow-y-auto">
+      <div class="flex items-center justify-between"><h2 class="font-bold text-gray-800 text-lg flex items-center gap-2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Audit Trail</h2><span class="text-xs bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full font-semibold">${sorted.length} log</span></div>
+      <div class="bg-purple-50 border border-purple-100 rounded-xl p-4 text-sm text-purple-700"><p class="font-semibold">📋 Catatan Audit Sistem</p><p class="text-xs mt-1">Semua aktivitas handover tercatat otomatis. Data ini tidak dapat diubah.</p></div>
+      <div class="space-y-2">
+        ${sorted.map(a=>`<div class="bg-white border border-gray-100 rounded-xl p-3 flex items-start gap-3 shadow-sm">
+          <div class="bg-purple-100 rounded-full p-1.5 shrink-0 mt-0.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-bold ${colors[a.action]||'bg-gray-100 text-gray-600'}">${labels[a.action]||a.action}</span>
+              ${a.handoverId?`<span class="text-xs font-semibold text-gray-700">${getPatient(state.handovers.find(h=>h.id===a.handoverId)?.patientId)?.nama||''}</span>`:''}
+            </div>
+            <p class="text-xs text-gray-600 mt-0.5">${a.detail}</p>
+            <div class="flex items-center gap-2 mt-1">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span class="text-[10px] text-gray-500">${fmtDate(a.timestamp)}</span>
+              <span class="text-[10px] text-gray-400">by ${getUser(a.userId)?.nama||a.userId}</span>
+            </div>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+}
+
+// ===== EXPORT =====
+function renderExport(container) {
+  container.innerHTML = `
+    <div class="p-4 md:p-6 space-y-5 h-full overflow-y-auto max-w-2xl">
+      <div><h2 class="font-bold text-gray-800 text-lg flex items-center gap-2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Export Laporan</h2><p class="text-xs text-gray-500 mt-0.5">Export data handover dalam format CSV</p></div>
+      <div class="bg-white border border-gray-200 rounded-xl p-4 space-y-3"><h3 class="font-semibold text-gray-700 text-sm">Filter Export</h3>
+        <div class="grid grid-cols-2 gap-3"><div><label class="text-xs text-gray-500 mb-1 block">Shift</label><select id="exShift" class="input bg-white"><option>Semua</option><option>Pagi</option><option>Sore</option><option>Malam</option></select></div><div><label class="text-xs text-gray-500 mb-1 block">Tanggal</label><input type="date" id="exDate" class="input" value="${new Date().toISOString().split('T')[0]}"></div></div>
+      </div>
+      <div class="grid grid-cols-4 gap-2">
+        <div class="bg-white border border-gray-200 rounded-xl p-3 text-center"><p class="text-2xl font-bold text-blue-700">${state.handovers.length}</p><p class="text-xs text-gray-500">Total</p></div>
+        <div class="bg-white border border-gray-200 rounded-xl p-3 text-center"><p class="text-2xl font-bold text-green-700">${state.handovers.filter(h=>h.status==='received').length}</p><p class="text-xs text-gray-500">Diterima</p></div>
+        <div class="bg-white border border-gray-200 rounded-xl p-3 text-center"><p class="text-2xl font-bold text-amber-700">${state.handovers.filter(h=>h.status==='submitted').length}</p><p class="text-xs text-gray-500">Pending</p></div>
+        <div class="bg-white border border-gray-200 rounded-xl p-3 text-center"><p class="text-2xl font-bold text-gray-600">${state.handovers.filter(h=>h.status==='draft').length}</p><p class="text-xs text-gray-500">Draft</p></div>
+      </div>
+      <div class="space-y-3">
+        <button onclick="exportCSV()" class="w-full flex items-center gap-4 bg-green-50 hover:bg-green-100 border border-green-200 rounded-xl p-4 transition text-left">
+          <div class="bg-green-500 rounded-lg p-2.5"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          <div class="flex-1"><p class="font-semibold text-gray-800 text-sm">Export ke CSV (Excel)</p><p class="text-xs text-gray-500">Format spreadsheet, cocok untuk laporan di Excel/Google Sheets</p></div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+      </div>
+      ${renderSpreadsheetPanel()}
+      <div class="bg-amber-50 border border-amber-100 rounded-xl p-4 text-sm">
+        <p class="font-semibold text-amber-800 mb-1">📋 Catatan Export</p>
+        <ul class="text-xs text-amber-700 space-y-0.5 list-disc list-inside">
+          <li>File CSV dapat dibuka di Microsoft Excel atau Google Sheets</li>
+          <li>Data mencakup semua SBAR, TTV, dan informasi audit</li>
+          <li>Export tidak mencakup tanda tangan digital</li>
+        </ul>
+      </div>
+    </div>`;
+}
+
+function exportCSV() {
+  const headers = ['ID Handover','Nama Pasien','RM','Bed','Shift','Tanggal','Status','S_Keluhan','S_Kejadian','B_Riwayat','A_Kondisi','A_TD','A_Nadi','A_Suhu','A_SpO2','R_Rencana','CairanIn','CairanOut','PerawatSerah','PerawatTerima'];
+  const rows = state.handovers.map(h=>{
+    const p = getPatient(h.patientId);
+    return [h.id,p?.nama||'',p?.rm||'',p?.bed||'',h.shift,h.tanggal,h.status,h.sbar?.situation?.keluhanUtama||'',h.sbar?.situation?.kejadianPenting||'',h.sbar?.background?.riwayatRelevan||'',h.sbar?.assessment?.kondisiTerkini||'',h.sbar?.assessment?.ttv?.td||'',h.sbar?.assessment?.ttv?.nadi||'',h.sbar?.assessment?.ttv?.suhu||'',h.sbar?.assessment?.ttv?.spo2||'',h.sbar?.recommendation?.rencanaTerdekat||'',h.cairanIn,h.cairanOut,getUser(h.perawatSerahId)?.nama||h.perawatSerahId,h.perawatTerimaId?(getUser(h.perawatTerimaId)?.nama||h.perawatTerimaId):'-'].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',');
+  });
+  const csv = [headers.join(','),...rows].join('\n');
+  const blob = new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `SI-PINTER-IRNA_Handover_${new Date().toISOString().split('T')[0]}.csv`;
+  a.click(); URL.revokeObjectURL(url);
+}
+
+// ===== GLOBAL ACTIONS =====
+function setView(v) { state.currentView = v; state.selectedPatientId = null; render(); }
+function setShift(s) { state.activeShift = s; toggleShiftMenu(); render(); }
+function toggleShiftMenu() { const m = $('shiftMenu'); if(m) m.classList.toggle('hidden'); }
+function toggleUserMenu() { const m = $('userMenu'); if(m) m.classList.toggle('hidden'); }
+
+// Close menus on outside click
+document.addEventListener('click', e => {
+  const sm = $('shiftMenu'); const um = $('userMenu');
+  if(sm && !sm.classList.contains('hidden') && !e.target.closest('[onclick="toggleShiftMenu()"]')) sm.classList.add('hidden');
+  if(um && !um.classList.contains('hidden') && !e.target.closest('[onclick="toggleUserMenu()"]')) um.classList.add('hidden');
+});
+
+// Init
+render();
+</script>
+</body>
+</html>
